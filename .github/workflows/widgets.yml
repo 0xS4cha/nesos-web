@@ -1,4 +1,4 @@
-name: Update the widgets
+name: Update the widgets and versions
 
 on:
   schedule:
@@ -21,11 +21,14 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - name: Copy the widgets
+      - name: Copy the widgets and versions
         id: copy
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           npm run widgets
-          if git diff --quiet -- src/widgets.json; then
+          npm run releases
+          if git diff --quiet -- src/widgets.json src/releases.json; then
             echo "Nothing new"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -36,14 +39,14 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: Publish the new list
+      - name: Publish the new lists
         if: steps.copy.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/widgets.json
-          git commit -m "chore: update the widgets"
+          git add src/widgets.json src/releases.json
+          git commit -m "chore: update the widgets and versions"
           gh auth setup-git
           git push

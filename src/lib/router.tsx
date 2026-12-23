@@ -5,15 +5,15 @@ import { ScrollTrigger } from "./gsap";
 import { translate, type Lang } from "./translate";
 import { widgetOf, widgets } from "./widgets";
 
-export type Route = { page: "home" } | { page: "widgets" } | { page: "widget"; id: string };
+export type Route = { page: "home" } | { page: "download" } | { page: "changelog" } | { page: "widgets" } | { page: "widget"; id: string };
 export type Place = { lang: Lang; route: Route };
 
 const base = import.meta.env.BASE_URL;
-export const routes: Route[] = [{ page: "home" }, { page: "widgets" }, ...widgets.map(({ id }) => ({ page: "widget", id }) as const)];
+export const routes: Route[] = [{ page: "home" }, { page: "download" }, { page: "changelog" }, { page: "widgets" }, ...widgets.map(({ id }) => ({ page: "widget", id }) as const)];
 
 /** The address of a page, without the folder the site is in. */
 export function pathOf({ lang, route }: Place) {
-  const page = route.page === "home" ? "" : route.page === "widgets" ? "widgets/" : `widgets/${route.id}/`;
+  const page = route.page === "home" ? "" : route.page === "widget" ? `widgets/${route.id}/` : `${route.page}/`;
   return (lang === "fr" ? "fr/" : "") + page;
 }
 export const hrefOf = (place: Place) => base + pathOf(place);
@@ -22,12 +22,15 @@ export function placeOf(pathname: string): Place {
   const parts = pathname.slice(base.length).split("/").filter(Boolean);
   const lang = parts[0] === "fr" ? "fr" : "en";
   const [section, id] = lang === "fr" ? parts.slice(1) : parts;
+  if (section === "download" || section === "changelog") return { lang, route: { page: section } };
   if (section !== "widgets") return { lang, route: { page: "home" } };
   return { lang, route: id && widgetOf(id) ? { page: "widget", id } : { page: "widgets" } };
 }
 
 export function headOf({ lang, route }: Place) {
   if (route.page === "home") return { title: translate(strings.title, lang), description: translate(strings.description, lang) };
+  if (route.page === "download") return { title: translate(strings.downloadPageTitle, lang), description: translate(strings.downloadPageText, lang) };
+  if (route.page === "changelog") return { title: translate(strings.changelogPageTitle, lang), description: translate(strings.changelogPageText, lang) };
   if (route.page === "widgets") return { title: translate(strings.hubPageTitle, lang), description: translate(strings.hubText, lang).replace("{count}", String(widgets.length)) };
   const widget = widgetOf(route.id)!;
   return { title: translate(strings.widgetPageTitle, lang).replace("{name}", translate(widget.name, lang)), description: `${translate(widget.description, lang)} ${translate(strings.widgetPageText, lang)}` };

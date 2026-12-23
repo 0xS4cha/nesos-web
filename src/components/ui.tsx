@@ -1,8 +1,9 @@
-import { useRef, type ComponentProps } from "react";
+import { useRef, type ComponentProps, type ReactNode } from "react";
 import { gsap, MOVES, SplitText, useGSAP } from "../lib/gsap";
+import { startDownload } from "../lib/download";
 import { useLang } from "../lib/i18n";
+import { Go } from "../lib/router";
 
-export const RELEASES = "https://github.com/0xS4cha/nesos/releases/latest";
 export const REPO = "https://github.com/0xS4cha/nesos";
 
 export function Mark({ className }: { className?: string }) {
@@ -15,9 +16,25 @@ export function Mark({ className }: { className?: string }) {
 
 export const button = "inline-flex min-h-13 items-center justify-center rounded-full px-7 py-2 font-semibold transition active:scale-97";
 
+/** Starts the download, and opens the page that says what to do with the file. */
+export function GetNesos(props: Omit<ComponentProps<typeof Go>, "to" | "onClick">) {
+  return <Go to={{ page: "download" }} onClick={(event) => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey) startDownload(); }} {...props} />;
+}
+
 export function DownloadLink({ className = "" }: { className?: string }) {
   const { t } = useLang();
-  return <a href={RELEASES} className={`${button} bg-black text-white hover:bg-neutral-700 ${className}`}>{t("get")}</a>;
+  return <GetNesos className={`${button} bg-black text-white hover:bg-neutral-700 ${className}`}>{t("get")}</GetNesos>;
+}
+
+/** Reads the little Markdown that texts and release notes use: [links](url), **bold** and `code`. */
+export function rich(text: string): ReactNode[] {
+  return text.split(/(\[[^\]]+\]\(https:[^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/).map((part, index) => {
+    const link = /^\[([^\]]+)\]\((https:[^)]+)\)$/.exec(part);
+    if (link) return <a key={index} href={link[2]} className="underline underline-offset-4 hover:no-underline">{link[1]}</a>;
+    if (/^\*\*.+\*\*$/.test(part)) return <strong key={index} className="font-semibold">{rich(part.slice(2, -2))}</strong>;
+    if (/^`.+`$/.test(part)) return <code key={index} className="font-mono text-[0.9em]">{part.slice(1, -1)}</code>;
+    return part;
+  });
 }
 
 export function LightButton({ className = "", ...props }: ComponentProps<"button">) {
