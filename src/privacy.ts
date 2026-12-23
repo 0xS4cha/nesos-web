@@ -61,7 +61,7 @@ export const kept: Fact[] = [
   { name: ["The keys of your widgets", "Les clés de tes widgets"], when: ["In the keychain of macOS", "Dans le trousseau de macOS"], text: [
     "The keys and passwords a widget asks for never go to the preferences.",
     "Les clés et mots de passe que demande un widget ne vont jamais dans les préférences."] },
-  { name: ["Recent answers", "Les réponses récentes"], when: ["In the cache folder", "Dans le dossier de cache"], text: [
-    "macOS keeps a copy of recent answers from the Internet, lyrics included. It therefore holds titles you listened to. You can delete `~/Library/Caches/app.nesos` once Nesos is closed.",
-    "macOS garde une copie des réponses récentes venues d'Internet, paroles comprises. On y trouve donc des titres que tu as écoutés. Tu peux supprimer `~/Library/Caches/app.nesos` une fois Nesos fermé."] },
+  { name: ["What you listen to", "Ce que tu écoutes"], when: ["In memory only", "En mémoire seulement"], text: [
+    "Lyrics are forgotten when Nesos quits. Before version 0.11.8, macOS kept a copy of them with the titles: the update erases it.",
+    "Les paroles sont oubliées quand Nesos se ferme. Avant la version 0.11.8, macOS en gardait une copie avec les titres : la mise à jour l'efface."] },
 ];
