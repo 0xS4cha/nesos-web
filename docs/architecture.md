@@ -26,7 +26,9 @@ nesos-widgets ───┘ npm run widgets
 | `src/components/Island.tsx` | the island and its scenes |
 | `src/components/Passage.tsx` | transitions between pages |
 | `src/components/HubPage.tsx`, `WidgetPage.tsx` | the widget pages |
+| `src/seo.ts` | tags for search engines and sharing, sitemap |
 | `prerender.mjs` | writes the HTML files |
+| `public/` | icons and sharing images, copied as they are |
 
 ## Pages
 

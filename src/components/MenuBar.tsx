@@ -13,7 +13,7 @@ export function MenuBar() {
   const language = (className: string, short: boolean) => (
     <a
       href={hrefOf({ lang: other, route })} hrefLang={other} lang={other} className={`${link} ${className}`}
-      aria-label={other === "fr" ? "Français" : "English"}
+      aria-label={short ? (other === "fr" ? "FR, français" : "EN, English") : undefined}
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey) return;
         event.preventDefault();

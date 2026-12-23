@@ -21,7 +21,7 @@ export function LockScreen() {
   return (
     <section ref={section} className="mt-section motion-safe:h-[190svh]">
       <div className="flex flex-col justify-center gap-8 px-edge pt-14 pb-6 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh">
-        <img src={lock} width={1520} height={707} alt={t("lockAlt")} className="mx-auto h-auto w-full rounded-3xl md:w-[min(100%,(100svh-19rem)*2.15)]" />
+        <img loading="lazy" src={lock} width={1520} height={707} alt={t("lockAlt")} className="mx-auto h-auto w-full rounded-3xl md:w-[min(100%,(100svh-19rem)*2.15)]" />
         <div className="two-columns items-end"><Title className="text-[clamp(2.25rem,min(4.6vw,8svh),5rem)] leading-[1.02] tracking-[-0.022em]">{t("lockTitle")}</Title><p className="max-w-[42ch]">{t("lockText")}</p></div>
       </div>
     </section>

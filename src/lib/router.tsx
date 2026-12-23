@@ -30,7 +30,7 @@ export function headOf({ lang, route }: Place) {
   if (route.page === "home") return { title: translate(strings.title, lang), description: translate(strings.description, lang) };
   if (route.page === "widgets") return { title: translate(strings.hubPageTitle, lang), description: translate(strings.hubText, lang).replace("{count}", String(widgets.length)) };
   const widget = widgetOf(route.id)!;
-  return { title: `${translate(widget.name, lang)} · ${translate(strings.hubName, lang)}`, description: translate(widget.description, lang) };
+  return { title: translate(strings.widgetPageTitle, lang).replace("{name}", translate(widget.name, lang)), description: `${translate(widget.description, lang)} ${translate(strings.widgetPageText, lang)}` };
 }
 
 /** Plays a transition and calls `swap` when the page can change. "pour" covers the screen, "swallow" moves the clicked tile into the island, "cut" fades. */

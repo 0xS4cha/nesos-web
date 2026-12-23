@@ -1,0 +1,84 @@
+import { RELEASES, REPO } from "./components/ui";
+import { headOf, hrefOf, routes, type Place } from "./lib/router";
+import { translate, type Lang } from "./lib/translate";
+import { codeOf, widgetOf } from "./lib/widgets";
+import { faq, strings } from "./strings";
+
+/** Where the site is online. Search engines need full addresses. */
+const origin = (process.env.SITE_URL ?? "https://nesos.sacha-dev.me").replace(/\/+$/, "");
+const file = (name: string) => `${origin}${import.meta.env.BASE_URL}${name}`;
+const urlOf = (place: Place) => origin + hrefOf(place);
+const text = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+
+const app = { "@id": `${origin}/#app` }, author = { "@type": "Person", name: "0xS4cha", url: "https://github.com/0xS4cha" };
+
+/** What the page is about, in the schema.org vocabulary. Everything in it is also on the page. */
+function dataOf(place: Place) {
+  const { lang, route } = place;
+  const { title, description } = headOf(place), url = urlOf(place);
+  const page = { "@type": "WebPage", "@id": url, url, name: title, description, inLanguage: lang, isPartOf: { "@id": `${origin}/#site` } };
+  const site = { "@type": "WebSite", "@id": `${origin}/#site`, url: file(""), name: "Nesos", inLanguage: ["en", "fr"] };
+  if (route.page === "home") {
+    return [site, { ...page, mainEntity: app }, {
+      "@type": "SoftwareApplication", ...app, name: "Nesos", description, url, applicationCategory: "UtilitiesApplication",
+      operatingSystem: "macOS 14", processorRequirements: "Apple silicon", isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      downloadUrl: RELEASES, sameAs: REPO, license: "https://www.gnu.org/licenses/gpl-3.0.html", image: file("icon.png"), screenshot: file(`share-home-${lang}.png`), author,
+    }, {
+      "@type": "FAQPage", inLanguage: lang,
+      mainEntity: faq.map(({ question, answer }) => ({
+        "@type": "Question", name: translate(question, lang),
+        acceptedAnswer: { "@type": "Answer", text: translate(answer, lang).replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>') },
+      })),
+    }];
+  }
+  const path: [string, Place][] = [["Nesos", { lang, route: { page: "home" } }], [translate(strings.navWidgets, lang), { lang, route: { page: "widgets" } }]];
+  if (route.page === "widget") path.push([translate(widgetOf(route.id)!.name, lang), place]);
+  const trail = { "@type": "BreadcrumbList", itemListElement: path.map(([name, to], index) => ({ "@type": "ListItem", position: index + 1, name, item: urlOf(to) })) };
+  if (route.page === "widgets") return [site, { ...page, "@type": "CollectionPage" }, trail];
+  return [site, page, trail, {
+    "@type": "SoftwareSourceCode", name: path[2][0], description, url, codeRepository: codeOf(route.id), programmingLanguage: "Shell",
+    author: { "@type": "Person", name: widgetOf(route.id)!.author, url: `https://github.com/${widgetOf(route.id)!.author}` },
+  }];
+}
+
+const languages = (place: Place) => [["en", urlOf({ ...place, lang: "en" })], ["fr", urlOf({ ...place, lang: "fr" })], ["x-default", urlOf({ ...place, lang: "en" })]] as const;
+
+export function headTags(place: Place) {
+  const { lang, route } = place;
+  const { title, description } = headOf(place);
+  const image = route.page === "home" ? "home" : "widgets";
+  const locale = (of: Lang) => (of === "en" ? "en_US" : "fr_FR");
+  const meta = (kind: "name" | "property", name: string, content: string) => `<meta ${kind}="${name}" content="${text(content)}">`;
+  return [
+    `<title>${text(title)}</title>`,
+    meta("name", "description", description),
+    meta("name", "robots", "max-image-preview:large"),
+    `<link rel="canonical" href="${urlOf(place)}">`,
+    ...languages(place).map(([code, url]) => `<link rel="alternate" hreflang="${code}" href="${url}">`),
+    meta("property", "og:type", "website"),
+    meta("property", "og:site_name", "Nesos"),
+    meta("property", "og:title", title),
+    meta("property", "og:description", description),
+    meta("property", "og:url", urlOf(place)),
+    meta("property", "og:locale", locale(lang)),
+    meta("property", "og:locale:alternate", locale(lang === "en" ? "fr" : "en")),
+    meta("property", "og:image", file(`share-${image}-${lang}.png`)),
+    meta("property", "og:image:width", "1200"),
+    meta("property", "og:image:height", "630"),
+    meta("property", "og:image:alt", translate(image === "home" ? strings.shareHomeAlt : strings.shareWidgetsAlt, lang)),
+    meta("name", "twitter:card", "summary_large_image"),
+    // "<" could close the script element.
+    `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": dataOf(place) }).replaceAll("<", "\\u003c")}</script>`,
+  ].join("\n");
+}
+
+export const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${routes.flatMap((route) => (["en", "fr"] as const).map((lang) => {
+    const place = { lang, route };
+    const others = languages(place).map(([code, url]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${url}"/>`).join("");
+    return `<url><loc>${urlOf(place)}</loc>${others}</url>`;
+  })).join("\n")}
+</urlset>
+`;
+export const robots = `User-agent: *\nAllow: /\n\nSitemap: ${file("sitemap.xml")}\n`;

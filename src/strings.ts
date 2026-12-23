@@ -4,8 +4,8 @@ export type Pair = readonly [en: string, fr: string];
 export const strings = {
   story: ["Demo steps", "Étapes de la démo"],
   stepMusic: ["Music", "Musique"], stepCall: ["Calls", "Appels"], stepTimer: ["Timer", "Minuteur"], stepFile: ["Files", "Fichiers"], stepEvent: ["Meetings", "Réunions"],
-  title: ["Nesos: a live island in your Mac's notch", "Nesos : une île vivante dans l'encoche de ton Mac"],
-  description: ["Free and open source Mac app that shows music, calls, timers, downloads and meetings around the notch.", "App Mac gratuite et open source qui affiche musique, appels, minuteurs, téléchargements et rendez-vous autour de l'encoche."],
+  title: ["Nesos: free live island for your Mac's notch", "Nesos : une île gratuite pour l'encoche de ton Mac"],
+  description: ["Like the iPhone's Dynamic Island, on your Mac: music, calls, timers, downloads and meetings around the notch. Free and open source, for macOS 14 or later.", "Comme la Dynamic Island de l'iPhone, sur ton Mac : musique, appels, minuteurs et rendez-vous autour de l'encoche. Gratuit et open source, dès macOS 14."],
   skip: ["Skip to the content", "Aller au contenu"],
   menu: ["Main menu", "Menu principal"],
   navFeatures: ["Features", "Fonctions"],
@@ -78,7 +78,10 @@ export const strings = {
   endTitle: ["The space is already there. Use it.", "La place est déjà\u00a0là. Profites-en."],
   links: ["Project links", "Liens du projet"], source: ["Source code", "Code source"], docs: ["Documentation", "Documentation"], report: ["Report a bug", "Signaler un bug"],
   legal: ["Nesos is free software under the GPL-3.0 license. It is not affiliated with Apple. Song, people and files on this page are made up.", "Nesos est un logiciel libre sous licence GPL-3.0. Il n'est pas affilié à Apple. La chanson, les personnes et les fichiers de cette page sont inventés."],
-  navWidgets: ["Widgets", "Widgets"], hubName: ["Nesos widgets", "Widgets Nesos"], hubPageTitle: ["Widgets for Nesos, the island in your Mac's notch", "Widgets pour Nesos, l'île dans l'encoche de ton Mac"],
+  navWidgets: ["Widgets", "Widgets"], hubPageTitle: ["Free widgets for your Mac's notch · Nesos", "Widgets gratuits pour l'encoche du Mac · Nesos"],
+  widgetPageTitle: ["{name}: widget for the Mac notch · Nesos", "{name} : widget pour l'encoche du Mac · Nesos"],
+  widgetPageText: ["A free widget for Nesos, the island in your Mac's notch.", "Un widget gratuit pour Nesos, l'île dans l'encoche de ton Mac."],
+  shareHomeAlt: ["The island in the notch of a Mac, playing a song", "L'île dans l'encoche d'un Mac, avec une chanson en cours"], shareWidgetsAlt: ["The island in the notch of a Mac, showing the weather", "L'île dans l'encoche d'un Mac, avec la météo"],
   bandTitle: ["Add a page of your own.", "Ajoute tes propres pages."],
   bandText: ["Weather, Docker, GitHub, a to-do list: each widget becomes a page of the island. Pick them in Settings.", "Météo, Docker, GitHub, liste de tâches : chaque widget devient une page de l'île. Choisis-les dans les réglages."],
   bandLink: ["See all the widgets", "Voir tous les widgets"],
@@ -133,6 +136,7 @@ export const pages: { id: string; height: number; name: Pair; alt: Pair }[] = [
 // [text](url) becomes a link.
 export const faq: { question: Pair; answer: Pair }[] = [
   { question: ["Is it really free?", "C'est vraiment gratuit ?"], answer: ["Yes. There is no paid version and no account. The code is public under the GPL-3.0 license.", "Oui. Il n'y a ni version payante ni compte. Le code est public, sous licence GPL-3.0."] },
+  { question: ["Is it like the Dynamic Island on iPhone?", "C'est comme la Dynamic Island de l'iPhone ?"], answer: ["The idea is the same: a black shape that grows to show what is going on. Nesos brings it to the notch of the Mac, with its own features and widgets. It is an independent project, not made by Apple.", "L'idée est la même : une forme noire qui grandit pour montrer ce qui se passe. Nesos l'apporte à l'encoche du Mac, avec ses propres fonctions et ses widgets. C'est un projet indépendant, qui ne vient pas d'Apple."] },
   { question: ["Does it work on a Mac without a notch?", "Ça marche sur un Mac sans encoche ?"], answer: ["Yes. The island then floats under the menu bar.", "Oui. L'île flotte alors sous la barre des menus."] },
   { question: ["Can I use it on an Intel Mac?", "Je peux l'utiliser sur un Mac Intel ?"], answer: ["Not with the download: it is built for Apple silicon only.", "Pas avec le téléchargement : il est prévu seulement pour les puces Apple."] },
   { question: ["Why does macOS block the first launch?", "Pourquoi macOS bloque le premier lancement ?"], answer: ["Apple checks apps from paying developers and Nesos hasn't been through that yet. Click Open Anyway in System Settings, under Privacy & Security. If you'd rather check first, you can read the code and build the app yourself.", "Apple vérifie les apps des développeurs qui paient pour ça, et Nesos n'est pas encore passé par là. Clique sur Ouvrir quand même dans Réglages Système, sous Confidentialité et sécurité. Si tu préfères vérifier avant, tu peux lire le code et construire l'app toi-même."] },
