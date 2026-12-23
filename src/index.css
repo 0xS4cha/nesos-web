@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree/wght.css";
+
+@theme {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --color-soft: #5c5c5f;
+  --color-pale: #f1f1f2;
+  --color-focus: #1a73e8;
+  --spacing-edge: clamp(1.25rem, 3.8vw, 5rem);
+  --spacing-gutter: clamp(2rem, 7vw, 8rem);
+  --spacing-section: clamp(6rem, 11vw, 11rem);
+  --text-giant: clamp(3.25rem, min(11.2vw, 18svh), 14rem);
+  --text-giant--line-height: 0.94;
+  --text-giant--letter-spacing: -0.035em;
+  --text-huge: clamp(2.5rem, min(6.6vw, 13svh), 7.5rem);
+  --text-huge--line-height: 1;
+  --text-huge--letter-spacing: -0.025em;
+  --text-large: clamp(2.25rem, 5.2vw, 5.5rem);
+  --text-large--line-height: 1.02;
+  --text-large--letter-spacing: -0.022em;
+  --text-lead: clamp(1.125rem, 1.45vw, 1.6rem);
+  --text-lead--line-height: 1.42;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+  body { overflow-x: clip; background: #fff; color: #000; font-size: 1.125rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-weight: 560; text-wrap: balance; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+/* The masks that reveal a title leave room for the tails of g, p and y. */
+.line-mask { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
+@utility two-columns {
+  display: grid;
+  gap: 1.5rem var(--spacing-gutter);
+  @media (width >= 48rem) { grid-template-columns: 7fr 4fr; }
+}
+@utility two-columns-reverse {
+  display: grid;
+  gap: 1.5rem var(--spacing-gutter);
+  @media (width >= 48rem) { grid-template-columns: 4fr 7fr; }
+}
