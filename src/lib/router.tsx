@@ -28,12 +28,12 @@ export function placeOf(pathname: string): Place {
 
 export function headOf({ lang, route }: Place) {
   if (route.page === "home") return { title: translate(strings.title, lang), description: translate(strings.description, lang) };
-  if (route.page === "widgets") return { title: translate(strings.hubPageTitle, lang), description: translate(strings.hubText, lang) };
+  if (route.page === "widgets") return { title: translate(strings.hubPageTitle, lang), description: translate(strings.hubText, lang).replace("{count}", String(widgets.length)) };
   const widget = widgetOf(route.id)!;
   return { title: `${translate(widget.name, lang)} · ${translate(strings.hubName, lang)}`, description: translate(widget.description, lang) };
 }
 
-/** How the page changes: the island pours over the screen, or swallows the tile that was clicked. */
+/** Plays a transition and calls `swap` when the page can change. "pour" covers the screen, "swallow" moves the clicked tile into the island, "cut" fades. */
 export type Passage = (swap: () => void, kind: "pour" | "swallow" | "cut", from?: DOMRect) => void;
 
 type Site = Place & {
@@ -64,7 +64,7 @@ export function SiteProvider({ initial, children }: { initial: Place; children: 
 
   const setLang = useCallback((lang: Lang) => {
     history.pushState({ y: scrollY }, "", hrefOf({ ...now.current, lang }));
-    // The reader keeps their spot.
+    // The page is the same, so the scroll position stays.
     setPlace((current) => ({ ...current, lang }));
   }, []);
 
@@ -108,7 +108,7 @@ export function SiteProvider({ initial, children }: { initial: Place; children: 
   return <Context value={value}>{children}</Context>;
 }
 
-type GoProps = ComponentProps<"a"> & { to: Route; hash?: string; /** The element the island swallows on the way. */ swallows?: string };
+type GoProps = ComponentProps<"a"> & { to: Route; hash?: string; /** Selector, inside the link, of the element that flies into the island. */ swallows?: string };
 
 /** A link to another page of the site. */
 export function Go({ to, hash, swallows, onClick, ...props }: GoProps) {
