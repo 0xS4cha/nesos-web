@@ -29,7 +29,7 @@ Every text is in `src/strings.ts`, as `[English, French]`. Components read them 
 
 ## Updating the widgets
 
-The gallery is a copy of [nesos-widgets](https://github.com/0xS4cha/nesos-widgets), with the sample data of each widget. Run `npm run widgets` after a change there, then commit `src/widgets.json`. Don't edit that file by hand.
+The gallery is a copy of [nesos-widgets](https://github.com/0xS4cha/nesos-widgets), with the sample data of each widget. A GitHub Action, `.github/workflows/widgets.yml`, updates it every morning when something changed. To update it at once, start **Update the widgets** in the **Actions** tab, or run `npm run widgets` and commit `src/widgets.json`. Don't edit that file by hand.
 
 Widgets name their icons after SF Symbols. `src/components/WidgetFace.tsx` maps each name to an icon of `lucide-react`. An unknown name shows curly braces: add it to the map.
 
