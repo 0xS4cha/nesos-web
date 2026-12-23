@@ -1,0 +1,447 @@
+[
+ {
+  "version": "0.11.6",
+  "date": "2026-12-23",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.11.6",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.11.6/Nesos-0.11.6.dmg",
+  "size": 5288694,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **A play button that checks**: when your player ignores play or pause, Nesos now asks a second time. If it still does not follow, the island shows what is really happening instead of moving with no music",
+     "Does your music still not start from the island? [Tell us](https://github.com/0xS4cha/nesos/issues) which player you use."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.11.5",
+  "date": "2026-12-23",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.11.5",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.11.5/Nesos-0.11.5.dmg",
+  "size": 5282815,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **App Volume keeps the sound on**: an app whose volume you changed could go silent, when alert sounds use another output or with a headset that has its own microphone",
+     "- **App Volume on every output**: mono outputs and those with more than two channels now play correctly",
+     "Does Nesos say it can't be updated from the location it was downloaded to? Quit it, drag it to Applications and open it from there."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.11.4",
+  "date": "2026-12-23",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.11.4",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.11.4/Nesos-0.11.4.dmg",
+  "size": 5281740,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Smooth brightness**: the screen now glides to its new level, with the keys and with the slider in the island. It used to jump, which could make the whole screen flash on some Macs",
+     "Still seeing a flash? [Tell us](https://github.com/0xS4cha/nesos/issues) which Mac you have."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.11.3",
+  "date": "2026-12-23",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.11.3",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.11.3/Nesos-0.11.3.dmg",
+  "size": 5281257,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Scroll in peace**: scrolling up in Settings no longer opens the island. Only a swipe that starts on the island moves it",
+     "Coming from 0.11.1? See [what changed in 0.11.2](https://github.com/0xS4cha/nesos/releases/tag/v0.11.2): the island can reopen on the last page you looked at."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.11.2",
+  "date": "2026-12-23",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.11.2",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.11.2/Nesos-0.11.2.dmg",
+  "size": 5284748,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Pick up where you left off**: the island can now reopen on the last page you looked at. Urgent activities still come first",
+     "It is off by default: turn on **Remember last page** in **Settings › General**. Thanks to theking90000 for [this contribution](https://github.com/0xS4cha/nesos/pull/1)."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.11.1",
+  "date": "2026-12-22",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.11.1",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.11.1/Nesos-0.11.1.dmg",
+  "size": 5282246,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Meet the companion from the start**: the welcome window now asks whether you want the little blob in your island, with its name, its colour and where it shows",
+     "Already set up? Find it in **Settings › Companion**, or open the welcome window again from the Nesos icon in the menu bar.",
+     "Coming from 0.10? See [what changed in 0.11.0](https://github.com/0xS4cha/nesos/releases/tag/v0.11.0): pages as tall as what they show, with something to do on each card."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.11.0",
+  "date": "2026-12-22",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.11.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.11.0/Nesos-0.11.0.dmg",
+  "size": 5258381,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Pages that fit**: the open island is only as tall as what it shows, instead of a large black page around one line",
+     "- **Something to do on each card**: drag the volume and pick the audio output, mute the microphone an app is using, disconnect headphones, open a download or drag it away",
+     "- **More to read**: time left on the battery, speed and time left of a download, when the timer ends, tomorrow in the calendar",
+     "- **No more empty pages**: Claude Code and GitHub Actions stay away until they have something to show, drives include the disk of your Mac, and App Volume has the volume of the Mac"
+    ]
+   },
+   {
+    "title": "Fixed",
+    "lines": [
+     "- The player no longer flashes white when the track information arrives before its artwork",
+     "- A short alert stays while you have it open, so its buttons do not go away under the pointer"
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.10.1",
+  "date": "2026-12-22",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.10.1",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.10.1/Nesos-0.10.1.dmg",
+  "size": 5152157,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **A new logo**: the companion under the island, in black and white. It replaces the app icon, and the capsule in the menu bar",
+     "If the Finder still shows the old icon, it will catch up on its own after a while.",
+     "Coming from 0.9? See [what changed in 0.10.0](https://github.com/0xS4cha/nesos/releases/tag/v0.10.0): a new closed island, a new lock screen, and widgets you can pin and type in."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.10.0",
+  "date": "2026-12-22",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.10.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.10.0/Nesos-0.10.0.dmg",
+  "size": 5956074,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **A new closed island**: only as wide as it needs to be, and always centred on the notch. Names and messages show in full on a line under it, and a ring shows how far a timer, an export or a track has gone",
+     "- **A new lock screen**: a glass card above your password, with your call, timer, music, next event or pinned widget. The others wait beside it: click one to bring it forward",
+     "- **Pin a widget**: its value stays beside the notch when nothing else is going on",
+     "- **Widgets you can type in**: a script can now ask for a line of text, show a paragraph, and react to a click on a row",
+     "Choose what the lock screen shows in **Settings › Lock Screen**. To pin a widget, turn on **In the closed island** on its page."
+    ]
+   },
+   {
+    "title": "Good to know",
+    "lines": [
+     "- Anyone in front of your Mac can see the lock screen card. The title of your next event is hidden unless you ask for it",
+     "- Messages, screenshots, Claude Code and builds no longer show in the island while the Mac is locked",
+     "- If you had turned **Unlock** off, turn **Lock Screen** on to see the card: it is the same switch"
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.9.0",
+  "date": "2026-12-22",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.9.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.9.0/Nesos-0.9.0.dmg",
+  "size": 5811440,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Teleprompter**: your text scrolls right under the camera, at a steady pace or while you speak. Rest the pointer on it to pause",
+     "- **Mirror**: see yourself under the camera before a call. The camera turns off as soon as the island closes",
+     "- **Keys for widgets**: a community widget can ask for a key, hidden and kept in your keychain",
+     "Both are off at first: turn them on in **Settings › Communication**."
+    ]
+   },
+   {
+    "title": "Good to know",
+    "lines": [
+     "- The teleprompter hides the island from screenshots and shared screens. Try it with your call app before you count on it",
+     "- To follow your voice, it only reads the level of the microphone. Neither the sound nor the picture is recorded or sent"
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.8.1",
+  "date": "2026-12-22",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.8.1",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.8.1/Nesos-0.8.1.dmg",
+  "size": 5619989,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Updates that explain themselves**: if Nesos was replaced on your disk while it was open, it says so and reopens in one click, instead of sending you to GitHub",
+     "- **The companion on either side**: show it left or right of the notch, so that it covers none of your menus. Choose in **Settings › Companion**"
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.8.0",
+  "date": "2026-12-22",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.8.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.8.0/Nesos-0.8.0.dmg",
+  "size": 5609651,
+  "sections": [
+   {
+    "title": "Lighter",
+    "lines": [
+     "- Memory goes from about 80 MB to 25 MB with every feature on",
+     "- Copied images are kept compressed in the clipboard history",
+     "- Moving the mouse away from the island costs next to nothing",
+     "- Animations slow down in Low Power Mode"
+    ]
+   },
+   {
+    "title": "New",
+    "lines": [
+     "- **The companion lives in the island**: it shows itself beside the notch and no longer covers your windows. Prefer it under the notch, or only its eyes? Choose in **Settings › Companion**",
+     "- The companion sits on the progress bar of the open player: it dances to the music and sleeps when you pause. Turn it off in **Settings › Companion**"
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.7.0",
+  "date": "2026-12-22",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.7.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.7.0/Nesos-0.7.0.dmg",
+  "size": 5545780,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **A companion**: a little blob that lives in the notch. It drips out when something happens, bounces to your music, jumps when a timer ends, hops when Claude Code waits for you and cheers after a build. For small moments, only its eyes open in the edge of the island. It is off by default: turn it on in **Settings › Companion**, where you can try its moods",
+     "- **Make it yours**: six colours, black like the notch included, a name you can show or hide, and a shape that comes from that name. It can also take the colour of the artwork or of a build",
+     "- **At a Glance**: blocks can take the whole width, and the island is only as tall as the rows in use"
+    ]
+   },
+   {
+    "title": "Details",
+    "lines": [
+     "- At a Glance is now off by default. If you used it, turn it back on in **Settings › Pages**: the blocks you arranged are kept.",
+     "- The clock and battery blocks are gone, since the macOS menu bar already shows both.",
+     "- The companion hides while your screen is locked, recorded or shared. With Reduce Motion on in macOS, it stays still."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.6.0",
+  "date": "2026-12-22",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.6.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.6.0/Nesos-0.6.0.dmg",
+  "size": 5397976,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **A livelier island**: the artwork, the timer or a call's icon travel between the closed and the open island, a second activity comes off like a drop, and the island gives way under your fingers",
+     "- **Peek**: rest the pointer on the notch to read one line, stay a little longer to open",
+     "- **At a Glance**: a page of blocks you choose, resize and move",
+     "- **Widgets**: a hub in Settings with previews, one-click install and real options, such as your city or your dates"
+    ]
+   },
+   {
+    "title": "Details",
+    "lines": [
+     "- Good news runs along the edge of the island, a failed build shakes it, a finished download draws its check. With Reduce Motion on in macOS, all of this becomes simple fades.",
+     "- Prefer the island to open at once? Turn off **Peek first** in Settings › General.",
+     "- A community widget is now on as soon as it is installed. Its page first shows the sites it calls and the commands it needs, with its code one click away.",
+     "- Weather, crypto, countdown and world clocks have a new version with options. If you had edited one of these scripts, note your changes before updating it: they are replaced."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.5.0",
+  "date": "2026-12-22",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.5.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.5.0/Nesos-0.5.0.dmg",
+  "size": 4872831,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Profiles**: Work, Personal or Presentation, each with its own features, pages and look, switched by your Focus",
+     "- **Keyboard shortcuts**: open the island, change page, start a timer or mute the microphone",
+     "- **Widget gallery**: discover widgets from the community, and read their code before installing",
+     "- **Pages**: choose which ones show, and in which order",
+     "- **Spanish**, and permission prompts in French and Spanish"
+    ]
+   },
+   {
+    "title": "Details",
+    "lines": [
+     "- The Presentation profile starts with messages, clipboard, calendar, Claude Code and others turned off. Following a Focus needs Full Disk Access.",
+     "- No shortcut is set at first: **Use Suggested**, in Settings › Shortcuts, sets them on ⌃⌥⌘.",
+     "- The gallery is in Settings › Script Widgets › **Discover…**. Nesos installs only the reviewed version, leaves it off until you turn it on, and shows what changes before an update. Propose yours in [nesos-widgets](https://github.com/0xS4cha/nesos-widgets)."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.4.0",
+  "date": "2026-12-22",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.4.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.4.0/Nesos-0.4.0.dmg",
+  "size": 4534529,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **One-click updates**: Nesos downloads, checks and installs new versions, then reopens",
+     "- **GitHub Actions**: follow the builds your pushes start, and open the step that failed",
+     "- **Script widgets**: your own pages in the island, from any script that prints JSON",
+     "GitHub Actions and Script Widgets are off by default, in Settings › Tools."
+    ]
+   },
+   {
+    "title": "Details",
+    "lines": [
+     "- Updates and the list of versions are signed; Nesos refuses anything changed on the way.",
+     "- GitHub Actions uses the [`gh` command](https://cli.github.com) and its account. Nesos never sees your token. It is only listed in Settings when `gh` is installed.",
+     "- Widgets can show a large value, a line chart, a gauge, rows, links and buttons. Settings can add an example to start from. Each script stays off until you turn it on, and does not inherit the permissions you gave Nesos. [Keys and examples](https://github.com/0xS4cha/nesos/blob/v0.4.0/docs/widgets.md)"
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.3.0",
+  "date": "2026-12-22",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.3.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.3.0/Nesos-0.3.0.dmg",
+  "size": 3296958,
+  "sections": [
+   {
+    "title": "Before you update",
+    "lines": [
+     "Nesos now starts with the essentials: Now Playing, volume and brightness, battery, Bluetooth, calls, timer, downloads, the shelf, the unlock animation and updates. **Everything else is off until you turn it on in Settings**, including clipboard history, messages, calendar, stats, the toolbox and app volume, even if you were using them."
+    ]
+   },
+   {
+    "title": "New",
+    "lines": [
+     "- **Settings, redesigned**: a page for each feature, sorted by section, and pictures to choose the look, the position and the volume style.",
+     "- **Claude Code** (off by default, only listed when Claude Code is installed): your sessions in the island, and their questions with Allow, Deny, Always… and choices as buttons. File changes show as added and removed lines. One click connects it, another disconnects it. [How it works](https://github.com/0xS4cha/nesos/blob/v0.3.0/docs/claude-code.md)",
+     "- **Local API and the `nesos` command** (off by default): show messages, progress and questions from your scripts, such as `nesos run -- make test`. [Commands and examples](https://github.com/0xS4cha/nesos/blob/v0.3.0/docs/local-api.md)",
+     "- **A better bubble**: the second activity shows its own icon or time left. Click it to open it, hover it to stop it."
+    ]
+   },
+   {
+    "title": "Better",
+    "lines": [
+     "- Stop the timer from its page even when something else holds the notch, and Stay awake with a Stop button.",
+     "- The open island shrinks to fit short messages."
+    ]
+   },
+   {
+    "title": "Fixed",
+    "lines": [
+     "- Settings… and Welcome… in the menu bar icon open their window, and opening Nesos again shows Settings."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.2.0",
+  "date": "2026-12-21",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.2.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.2.0/Nesos-0.2.0.dmg",
+  "size": 2804216,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **App Volume**: a slider and a mute button for each app playing sound, Safari and Chrome included. Apps left at 100% are untouched. Needs macOS 14.2 and, on the first change, permission to record system audio: the sound is only scaled and sent straight back to your speakers.",
+     "- **Microphone & Camera**: an orange microphone or a green camera whenever one is in use, with the icon of the app listening.",
+     "- **Toolbox**: one page with three tools.",
+     "- Stay awake for 15 minutes, an hour or until you stop it.",
+     "- Pick a colour anywhere on screen, copied as hex, RGB or HSL, with a history.",
+     "- Cleaning mode: black screen, keyboard and trackpad ignored for 30 s to 2 min. Hold Esc to stop early.",
+     "- **System Stats**: processor, memory, network and free disk space, with the last minute as a graph.",
+     "- **Lock screen**: the island stays visible while the Mac is locked, and the live activity (player, timer, call) shows as a card in the middle. The island does not open there unless you allow it in Settings › General, so pages like the clipboard stay private.",
+     "- **Updates**: a daily check for new versions, with Download, Release Notes, Later and Skip."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.1.1",
+  "date": "2026-12-21",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.1.1",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.1.1/Nesos-0.1.1.dmg",
+  "size": 2495483,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- Releases come as a disk image instead of a zip.",
+     "- The welcome window is now a five-step setup: gestures, look, features, permissions. It opens on first launch, and once again after this update.",
+     "- When Nesos runs from Downloads, the welcome window and Settings › Permissions offer to move it to Applications and relaunch it."
+    ]
+   },
+   {
+    "title": "Fixed",
+    "lines": [
+     "- Muting a FaceTime, Zoom, Teams, Discord or Slack call from the island now mutes it in the app too, so its own button follows. This needs Accessibility; other apps keep muting the microphone directly.",
+     "- Accessibility can be allowed again when an older Nesos entry was stuck in Privacy & Security.",
+     "- Messages and Focus now detect correctly when Full Disk Access is missing."
+    ]
+   }
+  ]
+ },
+ {
+  "version": "0.1.0",
+  "date": "2026-12-21",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.1.0",
+  "dmg": null,
+  "size": null,
+  "sections": [
+   {
+    "title": "Features",
+    "lines": [
+     "- **Now Playing**: artwork and its colours, seekable timeline, controls, audio output, synced lyrics; favourites and playlists for Music",
+     "- **Calls**: duration, microphone and camera in use, and a mute button that works in any app",
+     "- **Messages**: new messages from Messages, WhatsApp, Telegram, Signal, Slack, Discord and Teams",
+     "- **System**: volume and brightness instead of the macOS indicator, battery, Bluetooth with AirPods battery, Wi-Fi, Personal Hotspot and VPN, external drives, Focus, screen recording, unlock",
+     "- **Files**: downloads and AirDrop progress, a shelf for files dropped on the notch, screenshots, clipboard history",
+     "- **Time**: next calendar event with Join, a timer set on a ruler",
+     "- **The island**: attached to the notch or floating, steady across Spaces and full-screen apps, two-finger swipes to hide activities, minimal black, glass or classic look, follows the macOS widget style, trackpad haptics",
+     "- English and French"
+    ]
+   }
+  ]
+ }
+]

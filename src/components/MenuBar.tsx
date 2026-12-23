@@ -1,6 +1,6 @@
 import { useLang } from "../lib/i18n";
 import { Go, hrefOf, useSite } from "../lib/router";
-import { Mark, RELEASES, REPO } from "./ui";
+import { GetNesos, Mark, REPO } from "./ui";
 
 const link = "py-1.5 underline-offset-4 hover:underline";
 
@@ -39,7 +39,7 @@ export function MenuBar() {
         <div className="flex items-center gap-5">
           {language("max-md:hidden", false)}
           <a href={REPO} className={`${link} max-[1360px]:hidden`}>GitHub</a>
-          <a href={RELEASES} className={`${link} font-bold`}>{t("getShort")}</a>
+          <GetNesos className={`${link} font-bold`}>{t("getShort")}</GetNesos>
         </div>
       </header>
     </>

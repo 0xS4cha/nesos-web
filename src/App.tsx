@@ -1,6 +1,8 @@
 import { MotionConfig } from "motion/react";
 import { useState } from "react";
+import { Changelog } from "./components/Changelog";
 import { Companion } from "./components/Companion";
+import { DownloadPage } from "./components/DownloadPage";
 import { End, Footer } from "./components/End";
 import { Faq } from "./components/Faq";
 import { Features } from "./components/Features";
@@ -13,6 +15,7 @@ import { MenuBar } from "./components/MenuBar";
 import { Passage } from "./components/Passage";
 import { Scripts } from "./components/Scripts";
 import { Story } from "./components/Story";
+import { Support } from "./components/Support";
 import { WidgetBand } from "./components/WidgetBand";
 import { WidgetPage } from "./components/WidgetPage";
 import { IslandProvider } from "./lib/island";
@@ -52,9 +55,12 @@ function Pages() {
             <Privacy />
             <Install />
             <Faq />
+            <Support />
             <End />
           </>
         )}
+        {route.page === "download" && <DownloadPage />}
+        {route.page === "changelog" && <Changelog />}
         {route.page === "widgets" && <HubPage />}
         {route.page === "widget" && <WidgetPage key={route.id} id={route.id} />}
       </main>

@@ -3,7 +3,7 @@ import { useLang } from "../lib/i18n";
 import { useScene, useWidgetScene } from "../lib/island";
 import { Go } from "../lib/router";
 import { act, codeOf, tell, widgetOf, widgets } from "../lib/widgets";
-import { button, RELEASES } from "./ui";
+import { button, GetNesos } from "./ui";
 import { WidgetTile } from "./WidgetTile";
 
 export function WidgetPage({ id }: { id: string }) {
@@ -35,7 +35,7 @@ export function WidgetPage({ id }: { id: string }) {
         <div className="mt-8 flex w-full flex-wrap items-end justify-between gap-x-12 gap-y-6">
           <div className="max-w-[44ch] text-lead"><p>{say(widget.description)}</p><p className="mt-3 text-base text-soft">{t(hint)}</p></div>
           <div className="flex flex-wrap gap-3">
-            <a href={RELEASES} className={`${button} bg-black text-white hover:bg-neutral-700`}>{t("getNesos")}</a>
+            <GetNesos className={`${button} bg-black text-white hover:bg-neutral-700`}>{t("getNesos")}</GetNesos>
             <a href={codeOf(id)} className={`${button} bg-pale hover:bg-neutral-300`}>{t("detailCode")}</a>
           </div>
         </div>

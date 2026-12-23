@@ -20,6 +20,7 @@ The site opens at http://localhost:5173, and in French at http://localhost:5173/
 | `npm run build` | checks the types, then writes the site to `dist/` |
 | `npm run preview` | serves `dist/`, at http://localhost:4173 |
 | `npm run widgets` | copies the current list of widgets from GitHub to `src/widgets.json` |
+| `npm run releases` | copies the versions of Nesos from GitHub to `src/releases.json` |
 
 To open the site on a phone in the same network, run `npm run dev -- --host` and use the address it prints.
 
@@ -29,7 +30,9 @@ Every text is in `src/strings.ts`, as `[English, French]`. Components read them 
 
 ## Updating the widgets
 
-The gallery is a copy of [nesos-widgets](https://github.com/0xS4cha/nesos-widgets), with the sample data of each widget. A GitHub Action, `.github/workflows/widgets.yml`, updates it every morning when something changed. To update it at once, start **Update the widgets** in the **Actions** tab, or run `npm run widgets` and commit `src/widgets.json`. Don't edit that file by hand.
+The gallery is a copy of [nesos-widgets](https://github.com/0xS4cha/nesos-widgets), with the sample data of each widget. A GitHub Action, `.github/workflows/widgets.yml`, updates it every morning when something changed. To update it at once, start **Update the widgets and versions** in the **Actions** tab, or run `npm run widgets` and commit `src/widgets.json`. Don't edit that file by hand.
+
+The same action copies the versions of [Nesos](https://github.com/0xS4cha/nesos) to `src/releases.json`: the download buttons use the first one, and the page of new versions shows them all. The release script of Nesos starts the action, so a new version shows within minutes.
 
 Widgets name their icons after SF Symbols. `src/components/WidgetFace.tsx` maps each name to an icon of `lucide-react`. An unknown name shows curly braces: add it to the map.
 

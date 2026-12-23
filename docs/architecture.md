@@ -17,6 +17,8 @@ nesos-widgets ───┘ npm run widgets
 | `src/strings.ts` | every text, as `[English, French]` |
 | `src/index.css` | theme: sizes, colours, column layouts |
 | `src/widgets.json` | copy of the widgets, written by `sync-widgets.mjs` |
+| `src/releases.json` | copy of the versions and their notes, written by `sync-releases.mjs` |
+| `src/lib/download.ts` | the latest version, and starting its download |
 | `src/lib/router.tsx` | addresses, links, history and page titles |
 | `src/lib/i18n.tsx`, `translate.ts` | language |
 | `src/lib/island.tsx` | which scene the island shows |
@@ -26,6 +28,7 @@ nesos-widgets ───┘ npm run widgets
 | `src/components/Island.tsx` | the island and its scenes |
 | `src/components/Passage.tsx` | transitions between pages |
 | `src/components/HubPage.tsx`, `WidgetPage.tsx` | the widget pages |
+| `src/components/DownloadPage.tsx`, `Changelog.tsx` | how to install, and what each version changed |
 | `src/seo.ts` | tags for search engines and sharing, sitemap |
 | `prerender.mjs` | writes the HTML files |
 | `public/` | icons and sharing images, copied as they are |
@@ -35,6 +38,8 @@ nesos-widgets ───┘ npm run widgets
 | Address | Page |
 |---|---|
 | `/` | home |
+| `/download/` | the steps to install Nesos |
+| `/changelog/` | every version |
 | `/widgets/` | gallery, widget editor, how to share |
 | `/widgets/<id>/` | one widget |
 
@@ -52,7 +57,7 @@ The island measures its content and animates to that size with Motion. Inside it
 
 | Kind | When | What it does |
 |---|---|---|
-| `pour` | between the home page and the widgets | the island covers the screen, then returns to its size |
+| `pour` | between the home page and the others | the island covers the screen, then returns to its size |
 | `swallow` | from a tile to the page of its widget | the tile moves into the island |
 | `cut` | other links | a short fade |
 

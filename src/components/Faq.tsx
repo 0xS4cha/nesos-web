@@ -1,18 +1,10 @@
 import { motion } from "motion/react";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import { ScrollTrigger } from "../lib/gsap";
 import { useLang } from "../lib/i18n";
 import { useScene } from "../lib/island";
 import { faq } from "../strings";
-import { Title } from "./ui";
-
-/** Turns [text](url) into a link. */
-function linked(text: string): ReactNode[] {
-  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, index) => {
-    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
-    return link ? <a key={index} href={link[2]} className="underline underline-offset-4 hover:no-underline">{link[1]}</a> : part;
-  });
-}
+import { rich, Title } from "./ui";
 
 export function Faq() {
   const { t, say } = useLang();
@@ -36,7 +28,7 @@ export function Faq() {
               </h3>
               <motion.div id={`a${index}`} role="region" aria-labelledby={`q${index}`} inert={!isOpen} className="overflow-hidden" initial={false}
                 animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }} transition={{ type: "spring", visualDuration: 0.35, bounce: 0 }} onAnimationComplete={() => ScrollTrigger.refresh()}>
-                <p className="max-w-[62ch] px-5.5 pb-5.5">{linked(say(answer))}</p>
+                <p className="max-w-[62ch] px-5.5 pb-5.5">{rich(say(answer))}</p>
               </motion.div>
             </div>
           );
