@@ -30,7 +30,7 @@ The site has no analytics and loads nothing from other servers. The fonts are pa
 
 Keep the schema.org data true to the page: no ratings or reviews that aren't shown.
 
-The sharing images, `public/share-*.png`, are 1200 × 630 pixels.
+The sharing images are 1200 × 630 pixels. Those of the widgets, in `public/share/`, are taken by `npm run share`, which the daily action also runs for new widgets. `src/share.json` remembers what each one shows. The four others, `public/share-*.png`, are made by hand.
 
 Once the site is online:
 

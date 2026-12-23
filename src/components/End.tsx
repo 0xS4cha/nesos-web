@@ -38,6 +38,7 @@ export function Footer() {
         <a className={link} href={`${REPO}/blob/main/docs/features.md`}>{t("docs")}</a>
         <Go className={link} to={{ page: "widgets" }}>Widgets</Go>
         <Go className={link} to={{ page: "changelog" }}>{t("navChangelog")}</Go>
+        <Go className={link} to={{ page: "privacy" }}>{t("navPrivacy")}</Go>
         <Go className={link} to={{ page: "home" }} hash="support">{t("support")}</Go>
         <a className={link} href={`${REPO}/issues/new/choose`}>{t("report")}</a>
       </nav>

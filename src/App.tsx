@@ -14,6 +14,7 @@ import { LockScreen } from "./components/LockScreen";
 import { MenuBar } from "./components/MenuBar";
 import { Passage } from "./components/Passage";
 import { Scripts } from "./components/Scripts";
+import { PrivacyPage } from "./components/PrivacyPage";
 import { Story } from "./components/Story";
 import { Support } from "./components/Support";
 import { WidgetBand } from "./components/WidgetBand";
@@ -61,6 +62,7 @@ function Pages() {
         )}
         {route.page === "download" && <DownloadPage />}
         {route.page === "changelog" && <Changelog />}
+        {route.page === "privacy" && <PrivacyPage />}
         {route.page === "widgets" && <HubPage />}
         {route.page === "widget" && <WidgetPage key={route.id} id={route.id} />}
       </main>
