@@ -1,30 +1,55 @@
 # nesos-web
 
-The web page of [Nesos](https://github.com/0xS4cha/nesos), a live island in your Mac's notch. In English and French.
+The website of [Nesos](https://github.com/0xS4cha/nesos), a live island in your Mac's notch.
+
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="Home page: the island at the top plays a song" width="390">
+  <img src="docs/screenshots/widgets.png" alt="Widgets page: the island shows the weather" width="390">
+</p>
+
+The top of each page is a menu bar with a notch, and the island in it shows what the section is about. You can press its buttons, as in the app. The site is in English and French.
+
+| Page | Content |
+|---|---|
+| `/` | what Nesos does, how to install it, questions and answers |
+| `/widgets/` | the [community widgets](https://github.com/0xS4cha/nesos-widgets), an editor to try your own, and how to share it |
+| `/widgets/<id>/` | one widget: what it shows, the sites it contacts, the commands it needs |
+
+<p align="center">
+  <img src="docs/screenshots/gallery.png" alt="Gallery of widgets, with a filter by category" width="390">
+  <img src="docs/screenshots/editor.png" alt="Editor: the island draws the JSON typed below it" width="390">
+</p>
+
+- **The island follows the scroll.** Each section picks what it shows, and it changes size to fit.
+- **Pages change through the notch.** The island covers the screen, or takes in the widget you chose.
+- **Reduced motion is respected.** The result then shows at once.
+- **It reads without JavaScript.** Every page is written as HTML in both languages at build time.
+- **No tracking.** The site loads nothing from other servers.
+
+## Quick start
+
+You need Node.js 22.12 or later.
 
 ```sh
 npm install
-npm run dev       # http://localhost:5173, French at /fr/
-npm run build     # checks the types, then writes dist/
-npm run preview   # serves dist/
+npm run dev      # http://localhost:5173, French at /fr/
+npm run build    # checks the types, then writes dist/
 ```
 
-React, TypeScript, Tailwind CSS, [Motion](https://motion.dev) and [GSAP](https://gsap.com), built with Vite.
-Both languages are written as plain HTML at build time, so the page reads without JavaScript.
+## Documentation
 
-| Path | Content |
-|---|---|
-| `src/strings.ts` | every text, as `[English, French]` |
-| `src/components/Island.tsx` | the island at the top and each of its scenes |
-| `src/components/Story.tsx` | the demo that follows the scroll |
-| `src/lib/companion.ts` | the companion's shape, computed as the app does |
-| `src/components/HubPage.tsx` | the widgets page: gallery, playground, how to share |
-| `src/components/Passage.tsx` | the transitions between pages |
-| `src/widgets.json` | a copy of the [widgets](https://github.com/0xS4cha/nesos-widgets) and their sample data: `npm run widgets` updates it |
-| `prerender.mjs` | writes every page in both languages to `dist/` |
+- [Getting started](docs/getting-started.md): commands, texts, updating the widgets
+- [Architecture](docs/architecture.md): pages, island, transitions
+- [Adding a scene](docs/adding-a-scene.md) to the island
+- [Deployment](docs/deployment.md)
 
-`npm run build` expects the page at the root of a domain. For a folder, name it: `SITE_BASE=/nesos-web/ npm run build`.
+Built with [React](https://react.dev), TypeScript, [Tailwind CSS](https://tailwindcss.com), [Motion](https://motion.dev), [GSAP](https://gsap.com) and [Vite](https://vite.dev).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Report security issues privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-GPL-3.0, like Nesos. GSAP comes from npm under [its own license](https://gsap.com/standard-license), and Figtree under the SIL Open Font License.
+[GPL-3.0](LICENSE), like Nesos. GSAP comes from npm under [its own license](https://gsap.com/standard-license), and Figtree under the SIL Open Font License.
+Nesos is not affiliated with Apple. The songs, people and files in the demos are made up.

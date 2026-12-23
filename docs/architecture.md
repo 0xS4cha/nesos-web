@@ -1,0 +1,61 @@
+# Architecture
+
+A static site: React renders each page to HTML at build time, then takes over in the browser. There is no server and no database.
+
+```
+src/strings.ts ─┐
+src/widgets.json ┼─ App.tsx ─┬─ entry-server.tsx ─ prerender.mjs ─ dist/**/index.html
+                 │           └─ main.tsx (browser)
+nesos-widgets ───┘ npm run widgets
+```
+
+## Files
+
+| Path | Content |
+|---|---|
+| `src/App.tsx` | the parts of each page |
+| `src/strings.ts` | every text, as `[English, French]` |
+| `src/index.css` | theme: sizes, colours, column layouts |
+| `src/widgets.json` | copy of the widgets, written by `sync-widgets.mjs` |
+| `src/lib/router.tsx` | addresses, links, history and page titles |
+| `src/lib/i18n.tsx`, `translate.ts` | language |
+| `src/lib/island.tsx` | which scene the island shows |
+| `src/lib/demo.ts` | state of the song, call, timer and download in the demos |
+| `src/lib/widgets.ts` | reading a widget's JSON, and its sample actions |
+| `src/lib/companion.ts` | shape of the companion, computed like the app does |
+| `src/components/Island.tsx` | the island and its scenes |
+| `src/components/Passage.tsx` | transitions between pages |
+| `src/components/HubPage.tsx`, `WidgetPage.tsx` | the widget pages |
+| `prerender.mjs` | writes the HTML files |
+
+## Pages
+
+| Address | Page |
+|---|---|
+| `/` | home |
+| `/widgets/` | gallery, widget editor, how to share |
+| `/widgets/<id>/` | one widget |
+
+French pages have the same addresses under `/fr/`. `routes` in `src/lib/router.tsx` lists them all, and `prerender.mjs` writes one file for each, in both languages. Links inside the site use the `Go` component.
+
+## The island
+
+`Island` is fixed at the top of every page. Each section names the scene it wants with `useScene(ref, "timer")`, and the scene shows while the section is in the middle of the screen. `useWidgetScene` does the same with the content of a widget. A demo can take over with `hold(scene)`, as the scripts section of the home page does, until it calls `hold(null)`.
+
+The island measures its content and animates to that size with Motion. Inside it, Tailwind's spacing unit is relative to the text size, so the scenes scale with the window.
+
+## Transitions
+
+`Passage` draws them with GSAP. `go()` in the router picks one:
+
+| Kind | When | What it does |
+|---|---|---|
+| `pour` | between the home page and the widgets | the island covers the screen, then returns to its size |
+| `swallow` | from a tile to the page of its widget | the tile moves into the island |
+| `cut` | other links | a short fade |
+
+A click during a transition is ignored. The browser's back and forward buttons change the page at once and restore the scroll position. With reduced motion, every change is immediate.
+
+## The widget editor
+
+`read()` in `src/lib/widgets.ts` parses what the visitor types. It keeps only the keys the island can show and drops values of the wrong type. The text is never run as code or sent anywhere.
