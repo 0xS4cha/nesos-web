@@ -1,5 +1,25 @@
 [
  {
+  "version": "0.14.0",
+  "date": "2026-12-23",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.14.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.14.0/Nesos-0.14.0.dmg",
+  "size": 5420600,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Widget alerts**: a line under the island when something new happens, such as a site that stops answering, a game on sale or a free game. Turn them off for each widget in Settings › Widgets",
+     "- **Countdowns**: a widget can count down by itself, to the second in the last hour",
+     "- **Lighter widgets**: those from the gallery run less often when nothing shows them, and catch up when you open the island",
+     "- **Update your widgets**: Free games on Epic, Steam games, Site status and TradingView have a new version in Settings › Widgets",
+     "- **For authors**: the new keys `alerts`, `until` and `background`. [How they work](https://github.com/0xS4cha/nesos/blob/main/docs/widgets.md)",
+     "- **Codex**: a late event no longer changes a newer turn, old permission requests go away, and a session of the desktop app opens its thread. By @theking90000"
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.13.0",
   "date": "2026-12-23",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.13.0",
