@@ -22,6 +22,7 @@ The site opens at http://localhost:5173, and in French at http://localhost:5173/
 | `npm run widgets` | copies the current list of widgets from GitHub to `src/widgets.json` |
 | `npm run releases` | copies the versions of Nesos from GitHub to `src/releases.json` |
 | `npm run share` | takes the sharing pictures of the widgets that changed, with Chrome. Run it after a build, then build again |
+| `npm run stats` | adds the public numbers of Nesos for today (stars, downloads, update checks) to `stats.json` |
 
 To open the site on a phone in the same network, run `npm run dev -- --host` and use the address it prints.
 
