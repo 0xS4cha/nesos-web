@@ -6,6 +6,6 @@ import { pathOf, placeOf } from "./lib/router";
 const root = document.getElementById("root")!;
 const place = placeOf(location.pathname);
 const app = <App place={place} />;
-// An unknown address is served another page: that one is drawn from nothing.
+// For an unknown address the server sends another page, which cannot be hydrated.
 if (root.dataset.page === pathOf(place)) hydrateRoot(root, app);
 else createRoot(root).render(app);

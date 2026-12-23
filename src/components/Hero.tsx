@@ -9,7 +9,7 @@ export function Hero() {
   const section = useRef<HTMLElement>(null);
   useScene(section, "player");
   useGSAP(() => {
-    // The title leaves faster than the page: it slips under the island.
+    // The title scrolls faster than the page and goes under the island.
     gsap.matchMedia().add(MOVES, () => {
       gsap.to("h1", { yPercent: -45, ease: "none", scrollTrigger: { trigger: section.current, start: "top top", end: "bottom top", scrub: true } });
     });

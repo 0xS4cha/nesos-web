@@ -14,7 +14,7 @@ export function Companion({ friend, name, onName, onColor }: Props) {
   const section = useRef<HTMLElement>(null), figure = useRef<HTMLDivElement>(null);
   useScene(section, "companion");
 
-  // It looks at the pointer.
+  // The eyes follow the pointer.
   const x = useMotionValue(0), y = useMotionValue(0);
   const gazeX = useSpring(x, { stiffness: 160, damping: 20 }), gazeY = useSpring(y, { stiffness: 160, damping: 20 });
   useEffect(() => {

@@ -18,7 +18,7 @@ export function shapeOf(name: string): Shape {
   return { depths, turns, width: 1 + 0.12 * next(), spacing: 4.6 + 1.6 * next(), height: 8 + 1.8 * next(), tilt: (next() - 0.5) * 0.16 };
 }
 
-/** `amount` of the way from one shape to another: a name being typed melts into the next one. */
+/** The shape at `amount` (0 to 1) between two others, used while a name is typed. */
 export function blend(from: Shape, to: Shape, amount: number): Shape {
   const mix = (a: number, b: number) => a + (b - a) * amount;
   const list = (a: number[], b: number[]) => a.map((value, index) => mix(value, b[index]));

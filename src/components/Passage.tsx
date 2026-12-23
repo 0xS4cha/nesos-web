@@ -2,11 +2,11 @@ import { useRef } from "react";
 import { gsap, MOVES, useGSAP } from "../lib/gsap";
 import { useSite, type Passage as Play } from "../lib/router";
 
-/** The last one is the island itself; the companion's colours run ahead of it. */
+/** Drawn in this order: the black of the island is on top, and starts last. */
 const INKS = ["#faa652", "#f58fb8", "#5cadfc", "#000"];
 type Ink = { width: number; height: number; drop: number };
 
-/** The way from one page to another. */
+/** Draws the transitions between pages. See `Passage` in lib/router.tsx for the kinds. */
 export function Passage() {
   const { passage } = useSite();
   const svg = useRef<SVGSVGElement>(null), ball = useRef<HTMLDivElement>(null);
@@ -31,7 +31,7 @@ export function Passage() {
       draw();
       const time = gsap.timeline({ onUpdate: draw, onComplete: () => { isBusy.current = false; gsap.set(svg.current, { autoAlpha: 0 }); } });
       time.set(svg.current, { autoAlpha: 1 }, 0);
-      // Down: the notch widens, then drops to the bottom of the page like ink.
+      // Down: the shape widens, then grows to the bottom of the screen.
       inks.forEach((ink, index) => {
         const at = index * 0.065;
         time.to(ink, { width: 1, duration: 0.42, ease: "power3.inOut" }, at)
@@ -48,7 +48,7 @@ export function Passage() {
         .to(both, { scaleY: 0, duration: 0.12 }, 1.28)
         .add(() => { notch = island(); }, 1.22);
       time.timeScale(1.25);
-      // Up: it goes back into the notch, which may have grown for the new page.
+      // Up: it returns to the island, whose size may have changed with the page.
       [...inks].reverse().forEach((ink, index) => {
         const at = 1.24 + index * 0.06;
         time.to(ink, { height: 0, duration: 0.58, ease: "power3.inOut", onUpdate: () => { notch = island(); } }, at)

@@ -10,7 +10,7 @@ export function End() {
   const section = useRef<HTMLElement>(null);
   useScene(section, "idle");
   useGSAP(() => {
-    // The logo comes together: the companion drops from the bar, then opens its eyes.
+    // The companion of the logo drops from the bar, then opens its eyes.
     gsap.matchMedia().add(MOVES, () => {
       gsap.timeline({ scrollTrigger: { trigger: section.current, start: "top 60%", toggleActions: "play none none reverse" } })
         .from("[data-drop]", { y: -330, scale: 0.3, transformOrigin: "50% 50%", duration: 0.9, ease: "back.out(1.6)" })

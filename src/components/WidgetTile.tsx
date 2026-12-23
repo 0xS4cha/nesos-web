@@ -3,7 +3,7 @@ import { Go } from "../lib/router";
 import type { Widget } from "../lib/widgets";
 import { WidgetFace } from "./WidgetFace";
 
-/** A widget hanging from the top of its tile. The island swallows it when it is chosen. */
+/** A link to the page of a widget, with its preview. */
 export function WidgetTile({ widget, className = "" }: { widget: Widget; className?: string }) {
   const { lang, say } = useLang();
   return (

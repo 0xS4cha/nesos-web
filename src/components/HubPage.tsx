@@ -26,7 +26,7 @@ function Opening() {
   }, [widget, lang]);
   const isActive = useWidgetScene(section, scene);
 
-  // One turn of the widgets, then it rests: nothing moves for ever beside the text.
+  // Shows each widget once, then stops, so that nothing keeps moving next to the text.
   useEffect(() => {
     if (!isActive || turn >= TOUR.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const next = setTimeout(() => {
