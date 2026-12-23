@@ -2,9 +2,10 @@ import { ArrowDown, FastForward, Hand, Pause, Phone, Play, Rewind, Video } from 
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { useDemo, type Demo } from "../lib/demo";
-import { useIsland, type Scene } from "../lib/island";
+import { useIsland, type Scene, type WidgetScene } from "../lib/island";
 import { useLang } from "../lib/i18n";
 import { Blob, type Friend } from "./Blob";
+import { WidgetFace } from "./WidgetFace";
 
 type Size = { width: number; height: number };
 const spring = { type: "spring", visualDuration: 0.45, bounce: 0.26 } as const;
@@ -13,11 +14,11 @@ const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds
 /** The black shape at the top of the page. It takes the size of what it shows. */
 export function Island({ friend }: { friend: Friend }) {
   const { t } = useLang();
-  const { shown } = useIsland();
+  const { shown, widget } = useIsland();
   const demo = useDemo(shown);
   const [size, setSize] = useState<Size | null>(null);
-  const isOpen = shown !== "idle";
-  const key = shown === "done" ? "run" : shown;
+  const isOpen = shown !== "idle" && (shown !== "widget" || widget !== null);
+  const key = shown === "done" ? "run" : shown === "widget" ? `widget-${widget?.key}` : shown;
 
   return (
     <motion.div
@@ -32,7 +33,7 @@ export function Island({ friend }: { friend: Friend }) {
       <i className="absolute top-0 left-[calc(100%-0.5px)] size-[10px] bg-[radial-gradient(circle_at_100%_100%,transparent_9.5px,#000_10px)]" />
       <motion.div className="absolute inset-0 overflow-hidden bg-black" initial={false} animate={{ borderBottomLeftRadius: isOpen ? 32 : 12, borderBottomRightRadius: isOpen ? 32 : 12 }}>
         <AnimatePresence initial={false}>
-          {isOpen && <Layer key={key} isSmall={["companion", "notify", "run"].includes(key)} onSize={setSize}>{content(shown, demo, friend)}</Layer>}
+          {isOpen && <Layer key={key} isSmall={["companion", "notify", "run"].includes(key)} onSize={setSize}>{content(shown, demo, friend, widget)}</Layer>}
         </AnimatePresence>
       </motion.div>
     </motion.div>
@@ -64,7 +65,7 @@ function Layer({ isSmall, onSize, children }: { isSmall: boolean; onSize: (size:
   );
 }
 
-function content(scene: Scene, demo: Demo, friend: Friend) {
+function content(scene: Scene, demo: Demo, friend: Friend, widget: WidgetScene | null) {
   switch (scene) {
     case "idle": return null;
     case "player": return <Player demo={demo} />;
@@ -76,6 +77,7 @@ function content(scene: Scene, demo: Demo, friend: Friend) {
     case "notify": return <Row><Hand className="size-7" /><Label title="Hello" /></Row>;
     case "run": case "done": return <Row><Spinner isDone={scene === "done"} /><Label title="Tests" /></Row>;
     case "ask": return <Question />;
+    case "widget": return widget && <WidgetFace content={widget.content} name="Widget" act={widget.act} isLive />;
   }
 }
 

@@ -59,7 +59,6 @@ export function Scripts() {
         ))}
       </div>
       <p className="mt-4 min-h-[1.5em] text-base text-soft" aria-live="polite" data-result>{t(result)}</p>
-      <p className="mt-6 max-w-[60ch]">{t("widgetText")} <a href="https://github.com/0xS4cha/nesos-widgets" className="underline underline-offset-4 hover:no-underline">{t("widgetLink")}</a></p>
     </section>
   );
 }

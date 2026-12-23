@@ -1,22 +1,23 @@
-// Writes the page in both languages, so that it reads before the script runs, and in search engines.
+// Writes every page in both languages, so that it reads before the script runs, and in search engines.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { render } from "./.ssr/entry-server.js";
+import { pages } from "./.ssr/entry-server.js";
 
 const template = readFileSync("dist/index.html", "utf8");
-mkdirSync("dist/fr", { recursive: true });
-for (const lang of ["en", "fr"]) {
-  const { app, title, description, alternate } = render(lang);
-  const text = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+const text = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+for (const { path, lang, title, description, other, app } of pages) {
   const head = [
     `<meta name="description" content="${text(description)}">`,
     `<meta property="og:title" content="${text(title)}">`,
     `<meta property="og:description" content="${text(description)}">`,
     `<meta property="og:type" content="website">`,
-    `<link rel="alternate" hreflang="${lang === "en" ? "fr" : "en"}" href="${alternate}">`,
+    `<link rel="alternate" hreflang="${lang === "en" ? "fr" : "en"}" href="${other}">`,
   ].join("\n");
   // Functions, as the page may hold "$&", which a replacement string would expand.
   const html = template.replace('<html lang="en">', `<html lang="${lang}">`).replace(/<title>.*<\/title>/, () => `<title>${text(title)}</title>`)
-    .replace("<!--head-->", () => head).replace("<!--app-->", () => app);
-  writeFileSync(lang === "en" ? "dist/index.html" : "dist/fr/index.html", html);
+    .replace("<!--head-->", () => head).replace('<div id="root"><!--app-->', () => `<div id="root" data-page="${path}">${app}`);
+  mkdirSync(`dist/${path}`, { recursive: true });
+  writeFileSync(`dist/${path}index.html`, html);
+  // For the addresses that do not exist: the script then shows the closest page.
+  if (path === "") writeFileSync("dist/404.html", html);
 }
-console.log("Wrote dist/index.html and dist/fr/index.html");
+console.log(`Wrote ${pages.length} pages`);

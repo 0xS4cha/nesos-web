@@ -1,13 +1,11 @@
 import { renderToString } from "react-dom/server";
 import { App } from "./App";
-import { hrefOf, translate, type Lang } from "./lib/i18n";
-import { strings } from "./strings";
+import { headOf, hrefOf, pathOf, routes, type Place } from "./lib/router";
 
-export function render(lang: Lang) {
-  return {
-    app: renderToString(<App lang={lang} />),
-    title: translate(strings.title, lang),
-    description: translate(strings.description, lang),
-    alternate: hrefOf(lang === "en" ? "fr" : "en"),
-  };
-}
+const places: Place[] = routes.flatMap((route) => [{ lang: "en", route }, { lang: "fr", route }] as const);
+
+export const pages = places.map((place) => ({
+  path: pathOf(place), lang: place.lang, ...headOf(place),
+  other: hrefOf({ ...place, lang: place.lang === "en" ? "fr" : "en" }),
+  app: renderToString(<App place={place} />),
+}));

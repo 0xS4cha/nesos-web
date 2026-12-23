@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { gsap, MOVES, useGSAP } from "../lib/gsap";
 import { useLang } from "../lib/i18n";
 import { useScene } from "../lib/island";
+import { Go } from "../lib/router";
 import { DownloadLink, REPO, Title } from "./ui";
 
 export function End() {
@@ -35,7 +36,7 @@ export function Footer() {
       <nav aria-label={t("links")} className="flex flex-wrap gap-x-6 gap-y-2">
         <a className={link} href={REPO}>{t("source")}</a>
         <a className={link} href={`${REPO}/blob/main/docs/features.md`}>{t("docs")}</a>
-        <a className={link} href="https://github.com/0xS4cha/nesos-widgets">Widgets</a>
+        <Go className={link} to={{ page: "widgets" }}>Widgets</Go>
         <a className={link} href={`${REPO}/issues/new/choose`}>{t("report")}</a>
       </nav>
       <p className="max-w-[62ch] text-soft">{t("legal")}</p>

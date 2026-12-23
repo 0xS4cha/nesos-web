@@ -13,7 +13,7 @@ export function Mark({ className }: { className?: string }) {
   );
 }
 
-const button = "inline-flex min-h-13 items-center justify-center rounded-full px-7 py-2 font-semibold transition active:scale-97";
+export const button = "inline-flex min-h-13 items-center justify-center rounded-full px-7 py-2 font-semibold transition active:scale-97";
 
 export function DownloadLink({ className = "" }: { className?: string }) {
   const { t } = useLang();

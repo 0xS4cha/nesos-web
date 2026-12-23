@@ -1,4 +1,5 @@
-import { hrefOf, useLang } from "../lib/i18n";
+import { useLang } from "../lib/i18n";
+import { Go, hrefOf, useSite } from "../lib/router";
 import { Mark, RELEASES, REPO } from "./ui";
 
 const link = "py-1.5 underline-offset-4 hover:underline";
@@ -6,10 +7,12 @@ const link = "py-1.5 underline-offset-4 hover:underline";
 /** The top of the page is a menu bar: the island hangs in its middle. */
 export function MenuBar() {
   const { lang, setLang, t } = useLang();
+  const { route } = useSite();
+  const home = { page: "home" } as const;
   const other = lang === "en" ? "fr" : "en";
   const language = (className: string, short: boolean) => (
     <a
-      href={hrefOf(other)} hrefLang={other} lang={other} className={`${link} ${className}`}
+      href={hrefOf({ lang: other, route })} hrefLang={other} lang={other} className={`${link} ${className}`}
       aria-label={other === "fr" ? "Français" : "English"}
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -25,13 +28,13 @@ export function MenuBar() {
       <a href="#main" className="fixed top-1.5 left-1.5 z-50 -translate-y-20 bg-white px-3 py-1.5 focus:translate-y-0">{t("skip")}</a>
       <header className="fixed inset-x-0 top-0 z-30 flex h-11 items-center justify-between bg-white/85 px-4 text-base backdrop-blur-xl md:px-5">
         <nav aria-label={t("menu")} className="flex items-center gap-4 md:gap-5">
-          <a href="#top" className={`${link} flex items-center gap-2 font-bold`}>
+          <Go to={home} className={`${link} flex items-center gap-2 font-bold`} data-home>
             <Mark className="h-5 w-6" /><span className="max-md:sr-only">Nesos</span>
-          </a>
+          </Go>
           {language("md:hidden", true)}
-          <a href="#features" className={`${link} max-[1360px]:hidden`}>{t("navFeatures")}</a>
-          <a href="#install" className={`${link} max-[1360px]:hidden`}>{t("navInstall")}</a>
-          <a href="#faq" className={`${link} max-[1360px]:hidden`}>FAQ</a>
+          <Go to={home} hash="features" className={`${link} max-[1360px]:hidden`}>{t("navFeatures")}</Go>
+          <Go to={{ page: "widgets" }} className={`${link} max-md:hidden`} data-nav-widgets>{t("navWidgets")}</Go>
+          <Go to={home} hash="faq" className={`${link} max-[1360px]:hidden`}>FAQ</Go>
         </nav>
         <div className="flex items-center gap-5">
           {language("max-md:hidden", false)}
