@@ -52,3 +52,16 @@ jobs:
           git commit -m "chore: update the widgets and versions"
           gh auth setup-git
           git push
+      # The site does not use them, so nothing needs to be built or put online.
+      - name: Note the numbers of the day
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm run stats
+          git add stats.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: note the numbers of the day [skip ci]"
+          gh auth setup-git
+          git push

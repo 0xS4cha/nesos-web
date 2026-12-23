@@ -24,6 +24,12 @@ The files in `dist/assets/` have a hash in their name and can be cached for a lo
 
 The site has no analytics and loads nothing from other servers. The fonts are part of the build.
 
+## Numbers
+
+The daily action notes the public numbers of Nesos in `stats.json`, as totals. The site does not show them.
+
+Every Nesos that runs reads the update feed when it opens, then once a day. The update checks of a day are therefore the most Macs that can be in use, not their exact number. Downloads include updates.
+
 ## Search engines
 
 `src/seo.ts` writes what they read, for each page and in both languages: title, description, canonical address, link to the other language, sharing image and [schema.org](https://schema.org) data. The build also writes `sitemap.xml` and `robots.txt`. A new page in `routes` gets all of it. Its title and description come from `headOf` in `src/lib/router.tsx`.
