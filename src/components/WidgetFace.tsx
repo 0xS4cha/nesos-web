@@ -1,4 +1,5 @@
 import {
+  ArrowLeftRight, Banknote, CirclePlay, Database, DoorClosed, House, Lightbulb, MoonStar, Thermometer, Tv, Waypoints,
   Bitcoin, Book, Braces, Calendar, CalendarClock, ChartColumn, ChartPie, Circle, CircleArrowDown, CircleCheck, CircleDashed, CircleDot, Clock, CloudSun, CodeXml, Coffee,
   CornerDownLeft, CornerDownRight, Eye, Flag, Flame, Gamepad2, GitPullRequest, Globe, GraduationCap, Hammer, HardDrive, Heart, Inbox, Leaf, ListChecks, MessageSquareWarning,
   Moon, Package, RadioTower, Smartphone, Star, Sun, Tag, Target, ThermometerSnowflake, ThermometerSun, Umbrella, User, Users, Volume2, Wifi, Wind, Zap, type LucideIcon,
@@ -18,6 +19,8 @@ const icons: Record<string, LucideIcon> = {
   "exclamationmark.bubble.fill": MessageSquareWarning, checklist: ListChecks, circle: Circle, "checkmark.circle.fill": CircleCheck, "flame.fill": Flame, "cloud.sun.fill": CloudSun,
   "thermometer.high": ThermometerSun, "thermometer.low": ThermometerSnowflake, "umbrella.fill": Umbrella, wind: Wind, globe: Globe, "sun.max.fill": Sun, "moon.fill": Moon,
   "star.fill": Star, "heart.fill": Heart, "bolt.fill": Zap, "leaf.fill": Leaf, "cup.and.saucer.fill": Coffee, book: Book,
+  "arrow.left.arrow.right.circle.fill": ArrowLeftRight, "banknote.fill": Banknote, "house.fill": House, "lightbulb.fill": Lightbulb, "thermometer.medium": Thermometer,
+  "door.left.hand.closed": DoorClosed, "point.3.connected.trianglepath.dotted": Waypoints, "cylinder.fill": Database, "tv.fill": Tv, "play.circle.fill": CirclePlay, "moon.zzz.fill": MoonStar,
 };
 
 function Symbol({ name, className }: { name?: string; className: string }) {

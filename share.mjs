@@ -71,7 +71,8 @@ async function take(todo) {
     const closed = new Promise((resolve) => browser.once("exit", resolve));
     if (browser.exitCode === null && browser.kill()) await closed;
     rmSync(page, { force: true });
-    rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+    // Parts of Chrome can still write there for a moment. A leftover in the temporary folder is no reason to fail.
+    try { rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); } catch (error) { console.warn(`Left ${profile}: ${error.code}`); }
     server.httpServer.closeAllConnections?.();
     await server.close();
   }
