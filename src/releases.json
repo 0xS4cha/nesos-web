@@ -1,5 +1,22 @@
 [
  {
+  "version": "0.11.8",
+  "date": "2026-12-23",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.11.8",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.11.8/Nesos-0.11.8.dmg",
+  "size": 5237124,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **What you listen to stays off the disk**: macOS kept a copy of the lyrics Nesos looked up, with the titles. Lyrics now stay in memory, and this update erases the old copies",
+     "- **A clearer lyrics setting**: it now names everything that is sent to lrclib.net, and says that videos in your browser count too",
+     "[Everything Nesos reads, sends and keeps](https://nesos.sacha-dev.me/privacy/)"
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.11.7",
   "date": "2026-12-23",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.11.7",
