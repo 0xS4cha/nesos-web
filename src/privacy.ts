@@ -46,7 +46,7 @@ export const permissions: Fact[] = [
   { name: ["System audio", "Son du système"], when: ["App Volume", "Volume par app"], text: [
     "To change the volume of one app, its sound goes through Nesos and straight back to your speakers. Nothing is recorded.",
     "Pour changer le volume d'une app, son audio passe par Nesos puis repart aussitôt vers tes enceintes. Rien n'est enregistré."] },
-  { name: ["Control of other apps", "Contrôle d'autres apps"], when: ["Now Playing, Claude Code", "Lecture en cours, Claude Code"], text: [
+  { name: ["Control of other apps", "Contrôle d'autres apps"], when: ["Now Playing, Claude Code, Codex", "Lecture en cours, Claude Code, Codex"], text: [
     "To add a track to your favourites or a playlist in Music, and to bring back the right tab of your terminal.",
     "Pour ajouter un morceau à tes favoris ou à une playlist dans Musique, et pour retrouver le bon onglet de ton terminal."] },
 ];

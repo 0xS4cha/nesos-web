@@ -55,7 +55,7 @@ export const strings = {
   friendName: ["Its name", "Son nom"], friendColor: ["Its colour", "Sa couleur"], blobAlt: ["The companion, drawn from its name", "Le compagnon, dessiné d'après son nom"], hello: ["Hi, I'm {name}", "Salut, moi c'est {name}"],
   black: ["Black", "Noir"], blue: ["Blue", "Bleu"], violet: ["Violet", "Violet"], pink: ["Pink", "Rose"], orange: ["Orange", "Orange"], green: ["Green", "Vert"],
   scriptTitle: ["Send it your own news.", "Envoie-lui tes propres infos."],
-  scriptText: ["One command puts a message, a running task or a question in the notch. It also follows your Claude Code sessions.", "Une commande suffit pour mettre un message, une tâche en cours ou une question dans l'encoche. Elle suit aussi tes sessions Claude Code."],
+  scriptText: ["One command puts a message, a running task or a question in the notch. It also follows your Claude Code and Codex sessions.", "Une commande suffit pour mettre un message, une tâche en cours ou une question dans l'encoche. Elle suit aussi tes sessions Claude Code et Codex."],
   runNotify: ["Show the message", "Voir le message"], runRun: ["Show the task", "Voir la tâche"], runAsk: ["Show the question", "Voir la question"],
   runHint: ["Pick a command and watch the notch.", "Choisis une commande et regarde l'encoche."],
   doneNotify: ["The message stays 5 seconds, or as long as you ask.", "Le message reste 5 secondes, ou la durée de ton choix."],
@@ -79,7 +79,7 @@ export const strings = {
   permissionsTitle: ["What macOS asks you", "Ce que macOS te demande"], permissionsIntro: ["Each permission serves the features named below it. You can refuse any of them: the rest of Nesos keeps working.", "Chaque autorisation sert aux fonctions nommées en dessous. Tu peux toutes les refuser : le reste de Nesos continue de marcher."],
   keptTitle: ["What stays on the disk", "Ce qui reste sur le disque"], keptIntro: ["All of it is on your Mac, in your own account.", "Tout est sur ton Mac, dans ton propre compte."],
   checkTitle: ["See for yourself", "Vérifie toi-même"],
-  checkText: ["This page describes version 0.11.9. The [code of Nesos](https://github.com/0xS4cha/nesos) is public, so anyone can check it. Found a security problem? [Report it privately](https://github.com/0xS4cha/nesos/security/policy).", "Cette page décrit la version 0.11.9. Le [code de Nesos](https://github.com/0xS4cha/nesos) est public, donc tout le monde peut vérifier. Tu as trouvé un problème de sécurité ? [Signale-le en privé](https://github.com/0xS4cha/nesos/security/policy)."],
+  checkText: ["This page describes version 0.13.0. The [code of Nesos](https://github.com/0xS4cha/nesos) is public, so anyone can check it. Found a security problem? [Report it privately](https://github.com/0xS4cha/nesos/security/policy).", "Cette page décrit la version 0.13.0. Le [code de Nesos](https://github.com/0xS4cha/nesos) est public, donc tout le monde peut vérifier. Tu as trouvé un problème de sécurité ? [Signale-le en privé](https://github.com/0xS4cha/nesos/security/policy)."],
 
   installTitle: ["Install it in three steps.", "Installe-le en trois étapes."],
   i1: ["Move it to Applications", "Mets-le dans Applications"], i1text: ["Open the .dmg you downloaded and drag Nesos to the Applications folder.", "Ouvre le .dmg téléchargé et glisse Nesos dans le dossier Applications."],
