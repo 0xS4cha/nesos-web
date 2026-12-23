@@ -10,9 +10,11 @@ let started = false;
 /** Whether this visit started the download, so that the page can say so. */
 export const hasStarted = () => started;
 
+export const isMac = () => /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints <= 1;
+
 /** Only on a Mac: on a phone the file is of no use, and the page still explains the steps. */
 export function startDownload() {
-  if (!/Macintosh/.test(navigator.userAgent) || navigator.maxTouchPoints > 1) return;
+  if (!isMac()) return;
   started = true;
   const link = document.createElement("a");
   link.href = latest.dmg;

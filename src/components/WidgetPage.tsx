@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLang } from "../lib/i18n";
+import { isMac } from "../lib/download";
 import { useScene, useWidgetScene } from "../lib/island";
 import { Go } from "../lib/router";
 import { act, codeOf, tell, widgetOf, widgets } from "../lib/widgets";
@@ -23,6 +24,10 @@ export function WidgetPage({ id }: { id: string }) {
   const canAct = id === "todo" || id === "docker";
   useWidgetScene(section, useMemo(() => ({ key: id, content, act: canAct ? press : undefined }), [id, content, canAct, press]));
 
+  // The app only runs on a Mac: elsewhere, the button leads to the page about it.
+  const [canAdd, setCanAdd] = useState(true);
+  useEffect(() => setCanAdd(isMac()), []);
+
   const place = widgets.indexOf(widget);
   const next = [1, 2, 3].map((step) => widgets[(place + step) % widgets.length]);
   const hint = id === "todo" ? "detailTry" : id === "docker" ? "detailTryDocker" : id === "world-clocks" ? "detailClocks" : "detailSample";
@@ -34,9 +39,14 @@ export function WidgetPage({ id }: { id: string }) {
         <h1 className="mt-3 text-[clamp(2.9rem,min(8.6vw,15svh),10rem)] leading-[0.96] tracking-[-0.032em] text-balance">{say(widget.name)}</h1>
         <div className="mt-8 flex w-full flex-wrap items-end justify-between gap-x-12 gap-y-6">
           <div className="max-w-[44ch] text-lead"><p>{say(widget.description)}</p><p className="mt-3 text-base text-soft">{t(hint)}</p></div>
-          <div className="flex flex-wrap gap-3">
-            <GetNesos className={`${button} bg-black text-white hover:bg-neutral-700`}>{t("getNesos")}</GetNesos>
-            <a href={codeOf(id)} className={`${button} bg-pale hover:bg-neutral-300`}>{t("detailCode")}</a>
+          <div>
+            <div className="flex flex-wrap gap-3">
+              {canAdd
+                ? <a href={`nesos://widget/${id}`} className={`${button} bg-black text-white hover:bg-neutral-700`}>{t("detailAdd")}</a>
+                : <GetNesos className={`${button} bg-black text-white hover:bg-neutral-700`}>{t("getNesos")}</GetNesos>}
+              <a href={codeOf(id)} className={`${button} bg-pale hover:bg-neutral-300`}>{t("detailCode")}</a>
+            </div>
+            {canAdd && <p className="mt-3 max-w-[36ch] text-base text-soft">{t("detailAddNote")} <GetNesos className="underline underline-offset-4 hover:no-underline">{t("getNesos")}</GetNesos></p>}
           </div>
         </div>
       </section>
