@@ -1,6 +1,6 @@
 import {
   ArrowLeftRight, Banknote, CirclePlay, Database, DoorClosed, House, Lightbulb, MoonStar, Thermometer, Tv, Waypoints,
-  Bitcoin, Book, Braces, Calendar, CalendarClock, ChartColumn, ChartLine, ChartPie, Circle, CircleArrowDown, CircleCheck, CircleDashed, CircleDot, Clock, CloudSun, CodeXml, Coffee,
+  Bitcoin, Book, Box, Braces, Calendar, CalendarClock, ChartColumn, ChartLine, ChartPie, Circle, CircleArrowDown, CircleCheck, CircleDashed, CircleDot, Clock, CloudSun, CodeXml, Coffee,
   CornerDownLeft, CornerDownRight, Eye, Flag, Flame, Gamepad2, GitPullRequest, Globe, GraduationCap, Hammer, HardDrive, Heart, Inbox, Leaf, ListChecks, MessageSquareWarning,
   Moon, Package, RadioTower, Smartphone, Star, Sun, Tag, Target, ThermometerSnowflake, ThermometerSun, Umbrella, User, Users, Volume2, Wifi, Wind, Zap, type LucideIcon,
 } from "lucide-react";
@@ -13,7 +13,7 @@ import { tintOf, type WidgetContent, type WidgetRow } from "../lib/widgets";
 const icons: Record<string, LucideIcon> = {
   "graduationcap.fill": GraduationCap, target: Target, clock: Clock, "circle.dashed": CircleDashed, "hammer.fill": Hammer, calendar: Calendar, "chart.bar.fill": ChartColumn, "chart.line.uptrend.xyaxis": ChartLine,
   "person.fill": User, "person.2.fill": Users, "person.3.fill": Users, "calendar.badge.clock": CalendarClock, "bitcoinsign.circle.fill": Bitcoin, "gamecontroller.fill": Gamepad2,
-  "speaker.wave.2.fill": Volume2, "internaldrive.fill": HardDrive, "chart.pie.fill": ChartPie, "shippingbox.fill": Package, iphone: Smartphone, "tray.full.fill": Inbox, wifi: Wifi,
+  "speaker.wave.2.fill": Volume2, "internaldrive.fill": HardDrive, "chart.pie.fill": ChartPie, "shippingbox.fill": Package, "cube.fill": Box, iphone: Smartphone, "tray.full.fill": Inbox, wifi: Wifi,
   "flag.fill": Flag, "chevron.left.forwardslash.chevron.right": CodeXml, "eye.fill": Eye, "arrow.triangle.pull": GitPullRequest, "arrow.turn.down.right": CornerDownRight,
   "smallcircle.filled.circle": CircleDot, "arrow.down.circle.fill": CircleArrowDown, "tag.fill": Tag, "antenna.radiowaves.left.and.right": RadioTower,
   "exclamationmark.bubble.fill": MessageSquareWarning, checklist: ListChecks, circle: Circle, "checkmark.circle.fill": CircleCheck, "flame.fill": Flame, "cloud.sun.fill": CloudSun,
