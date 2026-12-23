@@ -916,6 +916,92 @@
   ]
  },
  {
+  "id": "epic-games",
+  "author": "0xS4cha",
+  "category": "Media",
+  "requires": [
+   "curl",
+   "jq"
+  ],
+  "contacts": [
+   "store-site-backend-static.ak.epicgames.com"
+  ],
+  "name": [
+   "Free games on Epic",
+   "Jeux gratuits Epic"
+  ],
+  "description": [
+   "The games to get for free on the Epic Games Store, how long is left, and the next ones.",
+   "Les jeux à prendre gratuitement sur l’Epic Games Store, le temps qu’il reste, et les prochains."
+  ],
+  "options": [
+   {
+    "type": "choice",
+    "title": [
+     "Country of the store",
+     "Pays de la boutique"
+    ]
+   }
+  ],
+  "lines": 40,
+  "examples": [
+   {
+    "title": "Free games",
+    "icon": "gift.fill",
+    "color": "purple",
+    "value": "3 d",
+    "caption": "left to get Paper Castles",
+    "rows": [
+     {
+      "label": "Paper Castles",
+      "value": "3 d",
+      "color": "green",
+      "url": "https://store.epicgames.com/free-games"
+     },
+     {
+      "label": "Night Ferry",
+      "value": "3 d",
+      "color": "green",
+      "url": "https://store.epicgames.com/free-games"
+     },
+     {
+      "label": "Orbit Garden",
+      "value": "+3 d",
+      "url": "https://store.epicgames.com/free-games"
+     }
+    ],
+    "refresh": 3600
+   },
+   {
+    "title": "Jeux gratuits",
+    "icon": "gift.fill",
+    "color": "purple",
+    "value": "3 j",
+    "caption": "pour prendre Paper Castles",
+    "rows": [
+     {
+      "label": "Paper Castles",
+      "value": "3 j",
+      "color": "green",
+      "url": "https://store.epicgames.com/free-games"
+     },
+     {
+      "label": "Night Ferry",
+      "value": "3 j",
+      "color": "green",
+      "url": "https://store.epicgames.com/free-games"
+     },
+     {
+      "label": "Orbit Garden",
+      "value": "+3 j",
+      "url": "https://store.epicgames.com/free-games"
+     }
+    ],
+    "refresh": 3600
+   }
+  ]
+ },
+ {
   "id": "fivem",
   "author": "0xS4cha",
   "category": "Everyday",
@@ -1925,6 +2011,116 @@
   ]
  },
  {
+  "id": "steam",
+  "author": "0xS4cha",
+  "category": "Media",
+  "requires": [
+   "curl",
+   "jq"
+  ],
+  "contacts": [
+   "store.steampowered.com",
+   "api.steampowered.com"
+  ],
+  "name": [
+   "Steam games",
+   "Jeux Steam"
+  ],
+  "description": [
+   "How many people play the games you follow right now, and which ones are on sale.",
+   "Combien de personnes jouent en ce moment aux jeux que tu suis, et lesquels sont en promo."
+  ],
+  "options": [
+   {
+    "type": "list",
+    "title": [
+     "Games",
+     "Jeux"
+    ]
+   },
+   {
+    "type": "choice",
+    "title": [
+     "Country of the store",
+     "Pays de la boutique"
+    ]
+   }
+  ],
+  "lines": 83,
+  "examples": [
+   {
+    "title": "Steam",
+    "icon": "gamecontroller.fill",
+    "color": "blue",
+    "value": "756,800",
+    "compact": "756k",
+    "caption": "players on Counter-Strike 2",
+    "rows": [
+     {
+      "label": "Counter-Strike 2",
+      "value": "756k",
+      "color": "blue",
+      "url": "https://store.steampowered.com/app/730/"
+     },
+     {
+      "label": "ELDEN RING",
+      "value": "-35%",
+      "color": "green",
+      "url": "https://store.steampowered.com/app/1245620/"
+     },
+     {
+      "label": "Baldur's Gate 3",
+      "value": "39k",
+      "color": "blue",
+      "url": "https://store.steampowered.com/app/1086940/"
+     },
+     {
+      "label": "Stardew Valley",
+      "value": "-40%",
+      "color": "green",
+      "url": "https://store.steampowered.com/app/413150/"
+     }
+    ],
+    "refresh": 600
+   },
+   {
+    "title": "Steam",
+    "icon": "gamecontroller.fill",
+    "color": "blue",
+    "value": "756 800",
+    "compact": "756k",
+    "caption": "joueurs sur Counter-Strike 2",
+    "rows": [
+     {
+      "label": "Counter-Strike 2",
+      "value": "756k",
+      "color": "blue",
+      "url": "https://store.steampowered.com/app/730/"
+     },
+     {
+      "label": "ELDEN RING",
+      "value": "-35%",
+      "color": "green",
+      "url": "https://store.steampowered.com/app/1245620/"
+     },
+     {
+      "label": "Baldur's Gate 3",
+      "value": "39k",
+      "color": "blue",
+      "url": "https://store.steampowered.com/app/1086940/"
+     },
+     {
+      "label": "Stardew Valley",
+      "value": "-40%",
+      "color": "green",
+      "url": "https://store.steampowered.com/app/413150/"
+     }
+    ],
+    "refresh": 600
+   }
+  ]
+ },
+ {
   "id": "todo",
   "author": "0xS4cha",
   "category": "Everyday",
@@ -2356,6 +2552,183 @@
      {
       "title": "TVmaze",
       "url": "https://www.tvmaze.com"
+     }
+    ],
+    "refresh": 3600
+   }
+  ]
+ },
+ {
+  "id": "uptime",
+  "author": "0xS4cha",
+  "category": "Developer",
+  "requires": [
+   "curl",
+   "jq"
+  ],
+  "contacts": [
+   "wikipedia.org",
+   "github.com"
+  ],
+  "name": [
+   "Site status",
+   "État de mes sites"
+  ],
+  "description": [
+   "Whether your own sites answer, and how fast. It opens each address you give, and nothing else.",
+   "Si tes propres sites répondent, et en combien de temps. Il ouvre chaque adresse que tu donnes, et rien d’autre."
+  ],
+  "options": [
+   {
+    "type": "list",
+    "title": [
+     "Sites",
+     "Sites"
+    ]
+   },
+   {
+    "type": "choice",
+    "title": [
+     "Check every",
+     "Vérifier toutes les"
+    ]
+   }
+  ],
+  "lines": 51,
+  "examples": [
+   {
+    "title": "My sites",
+    "icon": "globe",
+    "color": "orange",
+    "value": "3/4",
+    "caption": "1 in trouble",
+    "rows": [
+     {
+      "label": "shop.example.com",
+      "color": "orange",
+      "value": "404",
+      "url": "https://shop.example.com"
+     },
+     {
+      "label": "example.com",
+      "color": "green",
+      "value": "99 ms",
+      "url": "https://example.com"
+     },
+     {
+      "label": "blog.example.com",
+      "color": "green",
+      "value": "142 ms",
+      "url": "https://blog.example.com"
+     },
+     {
+      "label": "api.example.com",
+      "color": "green",
+      "value": "61 ms",
+      "url": "https://api.example.com"
+     }
+    ],
+    "refresh": 300
+   },
+   {
+    "title": "Mes sites",
+    "icon": "globe",
+    "color": "orange",
+    "value": "3/4",
+    "caption": "1 avec un souci",
+    "rows": [
+     {
+      "label": "shop.example.com",
+      "color": "orange",
+      "value": "404",
+      "url": "https://shop.example.com"
+     },
+     {
+      "label": "example.com",
+      "color": "green",
+      "value": "99 ms",
+      "url": "https://example.com"
+     },
+     {
+      "label": "blog.example.com",
+      "color": "green",
+      "value": "142 ms",
+      "url": "https://blog.example.com"
+     },
+     {
+      "label": "api.example.com",
+      "color": "green",
+      "value": "61 ms",
+      "url": "https://api.example.com"
+     }
+    ],
+    "refresh": 300
+   }
+  ]
+ },
+ {
+  "id": "water",
+  "author": "0xS4cha",
+  "category": "Everyday",
+  "requires": [
+   "jq"
+  ],
+  "contacts": [],
+  "name": [
+   "Water",
+   "Eau"
+  ],
+  "description": [
+   "A click for each glass of water, a gauge to your goal, and the days in a row. It stays on your Mac.",
+   "Un clic par verre d’eau, une jauge vers ton objectif et les jours d’affilée. Tout reste sur ton Mac."
+  ],
+  "options": [
+   {
+    "type": "choice",
+    "title": [
+     "Glasses a day",
+     "Verres par jour"
+    ]
+   }
+  ],
+  "lines": 44,
+  "examples": [
+   {
+    "title": "Water",
+    "icon": "drop.fill",
+    "color": "cyan",
+    "value": "5 / 8",
+    "compact": "5/8",
+    "caption": "glasses today, 4 days in a row",
+    "progress": 0.625,
+    "buttons": [
+     {
+      "title": "+1 glass",
+      "action": "add"
+     },
+     {
+      "title": "−1",
+      "action": "undo"
+     }
+    ],
+    "refresh": 3600
+   },
+   {
+    "title": "Eau",
+    "icon": "drop.fill",
+    "color": "cyan",
+    "value": "5 / 8",
+    "compact": "5/8",
+    "caption": "verres aujourd’hui, 4 jours d’affilée",
+    "progress": 0.625,
+    "buttons": [
+     {
+      "title": "+1 verre",
+      "action": "add"
+     },
+     {
+      "title": "−1",
+      "action": "undo"
      }
     ],
     "refresh": 3600
