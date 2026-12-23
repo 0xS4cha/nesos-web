@@ -1,0 +1,35 @@
+name: Bug report
+description: Something on the website doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Home page
+        - Widgets page
+        - Page of a widget
+        - Transition between pages
+        - Text or translation
+        - Build
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, browser and width of the window
+      placeholder: macOS 15, Safari 26, 1440 px
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors or screenshots
+      description: Errors from the browser console, or a screenshot.

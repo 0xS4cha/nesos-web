@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/0xS4cha/nesos-web/security/advisories/new
+    about: Report security issues privately.
+  - name: Problem with the Nesos app
+    url: https://github.com/0xS4cha/nesos/issues/new/choose
+    about: This repository is only about the website.
