@@ -1,5 +1,21 @@
 [
  {
+  "version": "0.11.7",
+  "date": "2026-12-23",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.11.7",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.11.7/Nesos-0.11.7.dmg",
+  "size": 5235635,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **A clearer installation**: the window of the download now shows where to drag Nesos, and reminds you to open it from Applications, so that it can update itself",
+     "Nothing changes in the app itself."
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.11.6",
   "date": "2026-12-23",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.11.6",
