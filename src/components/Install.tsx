@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useLang } from "../lib/i18n";
 import { useScene } from "../lib/island";
+import { Go } from "../lib/router";
 import { DownloadLink, Title } from "./ui";
 
 export function Privacy() {
@@ -17,6 +18,7 @@ export function Privacy() {
           </div>
         ))}
       </dl>
+      <Go to={{ page: "privacy" }} className="mt-10 inline-block py-1.5 underline underline-offset-4 hover:no-underline">{t("privacyMore")}</Go>
     </section>
   );
 }

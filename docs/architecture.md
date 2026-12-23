@@ -29,6 +29,8 @@ nesos-widgets ───┘ npm run widgets
 | `src/components/Passage.tsx` | transitions between pages |
 | `src/components/HubPage.tsx`, `WidgetPage.tsx` | the widget pages |
 | `src/components/DownloadPage.tsx`, `Changelog.tsx` | how to install, and what each version changed |
+| `src/privacy.ts` | the facts of the privacy page. Change them with the code of Nesos |
+| `src/components/ShareCard.tsx` | the sharing picture of a widget |
 | `src/seo.ts` | tags for search engines and sharing, sitemap |
 | `prerender.mjs` | writes the HTML files |
 | `public/` | icons and sharing images, copied as they are |
@@ -40,6 +42,7 @@ nesos-widgets ───┘ npm run widgets
 | `/` | home |
 | `/download/` | the steps to install Nesos |
 | `/changelog/` | every version |
+| `/privacy/` | what Nesos reads, sends and keeps |
 | `/widgets/` | gallery, widget editor, how to share |
 | `/widgets/<id>/` | one widget |
 

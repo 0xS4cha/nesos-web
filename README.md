@@ -14,6 +14,7 @@ The top of each page is a menu bar with a notch, and the island in it shows what
 | `/` | what Nesos does, how to install it, questions and answers |
 | `/download/` | the steps to install, with pictures |
 | `/changelog/` | what each version changed |
+| `/privacy/` | what Nesos reads, sends and keeps |
 | `/widgets/` | the [community widgets](https://github.com/0xS4cha/nesos-widgets), an editor to try your own, and how to share it |
 | `/widgets/<id>/` | one widget: what it shows, the sites it contacts, the commands it needs |
 

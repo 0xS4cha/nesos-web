@@ -3,6 +3,7 @@ import { latest } from "./lib/download";
 import { headOf, hrefOf, routes, type Place } from "./lib/router";
 import { translate, type Lang } from "./lib/translate";
 import { codeOf, widgetOf } from "./lib/widgets";
+import share from "./share.json";
 import { faq, strings } from "./strings";
 
 /** Where the site is online. Search engines need full addresses. */
@@ -32,7 +33,7 @@ function dataOf(place: Place) {
       })),
     }];
   }
-  if (route.page === "download" || route.page === "changelog") return [site, { ...page, about: app }];
+  if (route.page === "download" || route.page === "changelog" || route.page === "privacy") return [site, { ...page, about: app }];
   const path: [string, Place][] = [["Nesos", { lang, route: { page: "home" } }], [translate(strings.navWidgets, lang), { lang, route: { page: "widgets" } }]];
   if (route.page === "widget") path.push([translate(widgetOf(route.id)!.name, lang), place]);
   const trail = { "@type": "BreadcrumbList", itemListElement: path.map(([name, to], index) => ({ "@type": "ListItem", position: index + 1, name, item: urlOf(to) })) };
@@ -45,10 +46,18 @@ function dataOf(place: Place) {
 
 const languages = (place: Place) => [["en", urlOf({ ...place, lang: "en" })], ["fr", urlOf({ ...place, lang: "fr" })], ["x-default", urlOf({ ...place, lang: "en" })]] as const;
 
+/** A widget has its own picture, once share.mjs took it. Its version makes chats fetch it again after a change. */
+function imageOf({ lang, route }: Place) {
+  const own = route.page === "widget" ? (share as Record<string, string>)[`${route.id}-${lang}`] : undefined;
+  if (route.page === "widget" && own) return { name: `share/${route.id}-${lang}.png?v=${own}`, alt: translate(strings.shareWidgetAlt, lang).replace("{name}", translate(widgetOf(route.id)!.name, lang)) };
+  const isWidget = route.page === "widgets" || route.page === "widget";
+  return { name: `share-${isWidget ? "widgets" : "home"}-${lang}.png`, alt: translate(isWidget ? strings.shareWidgetsAlt : strings.shareHomeAlt, lang) };
+}
+
 export function headTags(place: Place) {
-  const { lang, route } = place;
+  const { lang } = place;
   const { title, description } = headOf(place);
-  const image = route.page === "widgets" || route.page === "widget" ? "widgets" : "home";
+  const image = imageOf(place);
   const locale = (of: Lang) => (of === "en" ? "en_US" : "fr_FR");
   const meta = (kind: "name" | "property", name: string, content: string) => `<meta ${kind}="${name}" content="${text(content)}">`;
   return [
@@ -64,10 +73,10 @@ export function headTags(place: Place) {
     meta("property", "og:url", urlOf(place)),
     meta("property", "og:locale", locale(lang)),
     meta("property", "og:locale:alternate", locale(lang === "en" ? "fr" : "en")),
-    meta("property", "og:image", file(`share-${image}-${lang}.png`)),
+    meta("property", "og:image", file(image.name)),
     meta("property", "og:image:width", "1200"),
     meta("property", "og:image:height", "630"),
-    meta("property", "og:image:alt", translate(image === "home" ? strings.shareHomeAlt : strings.shareWidgetsAlt, lang)),
+    meta("property", "og:image:alt", image.alt),
     meta("name", "twitter:card", "summary_large_image"),
     // "<" could close the script element.
     `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": dataOf(place) }).replaceAll("<", "\\u003c")}</script>`,
