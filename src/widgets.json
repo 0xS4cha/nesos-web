@@ -924,7 +924,8 @@
    "jq"
   ],
   "contacts": [
-   "store-site-backend-static.ak.epicgames.com"
+   "store-site-backend-static.ak.epicgames.com",
+   "cdn1.epicgames.com"
   ],
   "name": [
    "Free games on Epic",
@@ -943,7 +944,7 @@
     ]
    }
   ],
-  "lines": 41,
+  "lines": 44,
   "examples": [
    {
     "title": "Free games",
@@ -2020,7 +2021,8 @@
   ],
   "contacts": [
    "store.steampowered.com",
-   "api.steampowered.com"
+   "api.steampowered.com",
+   "shared.akamai.steamstatic.com"
   ],
   "name": [
    "Steam games",
