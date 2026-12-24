@@ -1,6 +1,6 @@
 import { ArrowDown, FastForward, Hand, Pause, Phone, Play, Rewind, Video } from "lucide-react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { useDemo, type Demo } from "../lib/demo";
 import { useIsland, type Scene, type WidgetScene } from "../lib/island";
 import { useLang } from "../lib/i18n";
@@ -8,7 +8,9 @@ import { Blob, type Friend } from "./Blob";
 import { WidgetFace } from "./WidgetFace";
 
 type Size = { width: number; height: number };
-const spring = { type: "spring", visualDuration: 0.45, bounce: 0.26 } as const;
+/** The springs of the app: IslandAnimation.open and .close. */
+const opening = { type: "spring", visualDuration: 0.42, bounce: 0.28 } as const;
+const closing = { type: "spring", visualDuration: 0.48, bounce: 0.2 } as const;
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
 /** The black shape at the top of the page. It takes the size of what it shows. */
@@ -27,15 +29,15 @@ export function Island({ friend }: { friend: Friend }) {
       style={{ x: "-50%", "--spacing": "0.25em" } as ComponentProps<typeof motion.div>["style"]}
       className="fixed top-0 left-1/2 z-40 h-[34px] w-(--closed) [--closed:130px] md:[--closed:190px] text-[14px] leading-tight text-white md:text-[clamp(14px,1.25vw,20px)]"
       animate={isOpen && size ? size : { width: "var(--closed)", height: 34 }}
-      initial={false} transition={spring} data-island={shown}
+      initial={false} transition={isOpen ? opening : closing} layoutRoot data-island={shown}
     >
       <i className="absolute top-0 right-[calc(100%-0.5px)] size-[10px] bg-[radial-gradient(circle_at_0_100%,transparent_9.5px,#000_10px)]" />
       <i className="absolute top-0 left-[calc(100%-0.5px)] size-[10px] bg-[radial-gradient(circle_at_100%_100%,transparent_9.5px,#000_10px)]" />
-      <motion.div className="absolute inset-0 overflow-hidden bg-black" initial={false} animate={{ borderBottomLeftRadius: isOpen ? 32 : 12, borderBottomRightRadius: isOpen ? 32 : 12 }}>
+      <div className="island-body absolute inset-0 overflow-hidden bg-black" style={{ "--corner": isOpen ? "32px" : "12px" } as CSSProperties}>
         <AnimatePresence initial={false}>
           {isOpen && <Layer key={key} isSmall={["companion", "notify", "run"].includes(key)} onSize={setSize}>{content(shown, demo, friend, widget)}</Layer>}
         </AnimatePresence>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
@@ -89,7 +91,7 @@ function Label({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="min-w-0 flex-1">
       <strong className="block text-[1.15em] font-bold">{title}</strong>
-      {children && <span className="text-[#a5a5aa] tabular-nums">{children}</span>}
+      {children && <span className="text-ink-soft tabular-nums">{children}</span>}
     </div>
   );
 }
@@ -99,16 +101,16 @@ function Tile({ className, children }: { className: string; children: ReactNode 
 }
 
 const ring = "focus-visible:outline-[#8ec0ff]";
-function Pill({ className = "bg-[#232325] hover:bg-[#333336]", ...props }: ComponentProps<"button">) {
+function Pill({ className = "bg-surface-control hover:bg-surface-raised", ...props }: ComponentProps<"button">) {
   return <button type="button" className={`min-h-[max(2.6em,44px)] shrink-0 rounded-full px-5 font-semibold transition active:scale-95 ${ring} ${className}`} {...props} />;
 }
 function Round({ className = "", ...props }: ComponentProps<"button">) {
-  return <button type="button" className={`grid size-12 min-h-[44px] min-w-[44px] place-items-center rounded-full transition hover:bg-[#333336] active:scale-90 ${ring} ${className}`} {...props} />;
+  return <button type="button" className={`grid size-12 min-h-[44px] min-w-[44px] place-items-center rounded-full transition hover:bg-surface-raised active:scale-90 ${ring} ${className}`} {...props} />;
 }
 
 function Bar({ part, className }: { part: number; className: string }) {
   return (
-    <div className="h-[0.4em] flex-1 overflow-hidden rounded-full bg-[#2f2f31]">
+    <div className="h-[0.4em] flex-1 overflow-hidden rounded-full bg-surface-raised">
       <div className={`h-full origin-left rounded-full ${className}`} style={{ transform: `scaleX(${part})` }} />
     </div>
   );
@@ -142,7 +144,7 @@ function Player({ demo }: { demo: Demo }) {
           </motion.p>
         </AnimatePresence>
       </div>
-      <div className="flex items-center gap-3 text-[0.85em] text-[#a5a5aa] tabular-nums">
+      <div className="flex items-center gap-3 text-[0.85em] text-ink-soft tabular-nums">
         <span data-now>{clock(song)}</span><Bar part={song / 200} className="bg-white transition-transform duration-1000 ease-linear" /><span>3:20</span>
       </div>
       <div className="mt-2 flex justify-center gap-6">
@@ -175,9 +177,9 @@ function Timer({ demo }: { demo: Demo }) {
         <circle cx="32" cy="32" r="27" stroke="#4a2d0b" />
         <motion.circle cx="32" cy="32" r="27" stroke="#ff9f38" strokeLinecap="round" initial={false} animate={{ pathLength: demo.left / demo.total }} />
       </svg>
-      <div className="min-w-0 flex-1"><strong className={`block font-normal ${figure}`} data-left>{clock(demo.left)}</strong><span className="text-[#a5a5aa]">{t("timerName")}</span></div>
+      <div className="min-w-0 flex-1"><strong className={`block font-normal ${figure}`} data-left>{clock(demo.left)}</strong><span className="text-ink-soft">{t("timerName")}</span></div>
       <Pill onClick={demo.addMinute} data-minute>{t("minute")}</Pill>
-      <Round className="bg-[#232325]" aria-label={t(demo.isHolding ? "resumeTimer" : "pauseTimer")} onClick={demo.toggleHold}>
+      <Round className="bg-surface-control" aria-label={t(demo.isHolding ? "resumeTimer" : "pauseTimer")} onClick={demo.toggleHold}>
         {demo.isHolding ? <Play className="size-6 fill-current" /> : <Pause className="size-6 fill-current" />}
       </Round>
     </Row>

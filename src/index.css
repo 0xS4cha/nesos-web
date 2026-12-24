@@ -7,6 +7,12 @@
   --color-soft: #5c5c5f;
   --color-pale: #f1f1f2;
   --color-focus: #1a73e8;
+  /* The whites of the island on its black, as in IslandStyle.swift of the app. */
+  --color-ink-strong: #e0e0e0;
+  --color-ink-soft: #9e9e9e;
+  --color-surface-card: #121212;
+  --color-surface-control: #212121;
+  --color-surface-raised: #333333;
   --spacing-edge: clamp(1.25rem, 3.8vw, 5rem);
   --spacing-gutter: clamp(2rem, 7vw, 8rem);
   --spacing-section: clamp(6rem, 11vw, 11rem);
@@ -30,10 +36,23 @@
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-contrast: more) {
+    :root { --color-ink-strong: #fff; --color-ink-soft: #e0e0e0; --color-surface-card: #292929; --color-surface-control: #424242; --color-surface-raised: #5c5c5c; }
+  }
 }
 
 /* The masks that reveal a title leave room for the tails of g, p and y. */
 .line-mask { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
+/* The corners of the island. A continuous one, where the browser can draw it, starts further than its radius. */
+.island-body {
+  border-radius: 0 0 var(--corner) var(--corner);
+  transition: border-radius 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+  @supports (corner-shape: superellipse(1.7)) {
+    corner-shape: superellipse(1.7);
+    border-radius: 0 0 calc(var(--corner) * 1.53) calc(var(--corner) * 1.53);
+  }
+}
 
 @utility two-columns {
   display: grid;

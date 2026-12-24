@@ -54,6 +54,8 @@ French pages have the same addresses under `/fr/`. `routes` in `src/lib/router.t
 
 The island measures its content and animates to that size with Motion. Inside it, Tailwind's spacing unit is relative to the text size, so the scenes scale with the window.
 
+Its look follows the app: the springs of `IslandAnimation`, and in `src/index.css` the whites of `IslandStyle.swift` (`ink-*`, `surface-*`) and the continuous corners, where the browser can draw them. In the island, `WidgetFace` is live: values roll, rows slide and the chart bends when the content changes.
+
 ## Transitions
 
 `Passage` draws them with GSAP. `go()` in the router picks one:
