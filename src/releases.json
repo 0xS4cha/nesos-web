@@ -1,5 +1,26 @@
 [
  {
+  "version": "0.17.1",
+  "date": "2026-12-24",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.17.1",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.17.1/Nesos-0.17.1.dmg",
+  "size": 5764580,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Calls**: when a call waits in the bubble beside the island, it shows the icon of its app"
+    ]
+   },
+   {
+    "title": "Fixed",
+    "lines": [
+     "- **Bubble**: the microphone and camera icons were cut when both were in use. An icon too wide for the bubble now shrinks to fit"
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.17.0",
   "date": "2026-12-24",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.17.0",
