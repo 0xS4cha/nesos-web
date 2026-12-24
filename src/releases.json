@@ -1,5 +1,22 @@
 [
  {
+  "version": "0.15.1",
+  "date": "2026-12-24",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.15.1",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.15.1/Nesos-0.15.1.dmg",
+  "size": 5652768,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Files**: you can drop them on the island again, on the shelf or on AirDrop",
+     "- **Calls**: dictation no longer shows as a call when Discord or another call app is open",
+     "- **Calendar**: cancelled events, and those you declined, no longer show"
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.15.0",
   "date": "2026-12-24",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.15.0",
