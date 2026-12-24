@@ -1,4 +1,4 @@
-import { ArrowDown, FastForward, Hand, Pause, Phone, Play, Rewind, Video } from "lucide-react";
+import { ArrowDown, FastForward, Hand, MessageCircle, Pause, Phone, Play, Rewind, Video } from "lucide-react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { useDemo, type Demo } from "../lib/demo";
@@ -31,6 +31,7 @@ export function Island({ friend }: { friend: Friend }) {
       animate={isOpen && size ? size : { width: "var(--closed)", height: 34 }}
       initial={false} transition={isOpen ? opening : closing} layoutRoot data-island={shown}
     >
+      <AnimatePresence initial={false}>{shown === "file" && demo.left > 0 && <Bubble demo={demo} />}</AnimatePresence>
       <i className="absolute top-0 right-[calc(100%-0.5px)] size-[10px] bg-[radial-gradient(circle_at_0_100%,transparent_9.5px,#000_10px)]" />
       <i className="absolute top-0 left-[calc(100%-0.5px)] size-[10px] bg-[radial-gradient(circle_at_100%_100%,transparent_9.5px,#000_10px)]" />
       <div className="island-body absolute inset-0 overflow-hidden bg-black" style={{ "--corner": isOpen ? "32px" : "12px" } as CSSProperties}>
@@ -75,6 +76,7 @@ function content(scene: Scene, demo: Demo, friend: Friend, widget: WidgetScene |
     case "timer": return <Timer demo={demo} />;
     case "file": return <File demo={demo} />;
     case "event": return <Event />;
+    case "message": return <Message />;
     case "companion": return <Hello friend={friend} />;
     case "notify": return <Row><Hand className="size-7" /><Label title="Hello" /></Row>;
     case "run": case "done": return <Row><Spinner isDone={scene === "done"} /><Label title="Tests" /></Row>;
@@ -213,6 +215,30 @@ function Event() {
   );
 }
 
+function Message() {
+  const { t } = useLang();
+  const [isOpened, setOpened] = useState(false);
+  return (
+    <Row>
+      <Tile className="bg-[#2fb350] text-white"><MessageCircle className="size-8 fill-current" /></Tile>
+      <Label title="Ines"><span data-message>{t(isOpened ? "messageOpened" : "messageBody")}</span></Label>
+      <Pill onClick={() => setOpened(true)} data-open>{t("messageOpen")}</Pill>
+    </Row>
+  );
+}
+
+/** While something else shows, the timer waits beside the island, as in the app. */
+function Bubble({ demo }: { demo: Demo }) {
+  return (
+    <motion.div aria-hidden="true" data-bubble className="absolute top-0 left-[calc(100%+18px)] grid size-[34px] place-items-center rounded-full bg-black max-md:hidden"
+      initial={{ x: -54, scale: 0.7 }} animate={{ x: 0, scale: 1, transition: { ...opening, delay: 0.25 } }} exit={{ x: -54, scale: 0.7, transition: { duration: 0.2 } }}>
+      <svg className="size-6 -rotate-90 fill-none" viewBox="0 0 24 24" strokeWidth="3">
+        <circle cx="12" cy="12" r="9.5" stroke="#4a2d0b" /><circle cx="12" cy="12" r="9.5" stroke="#ff9f38" strokeLinecap="round" pathLength="1" strokeDasharray={`${demo.left / demo.total} 1`} />
+      </svg>
+    </motion.div>
+  );
+}
+
 function Hello({ friend }: { friend: Friend }) {
   const { t } = useLang();
   return <Row><Blob friend={friend} className="h-10 w-11" /><Label title={t("hello").replace("{name}", friend.name)} /></Row>;
@@ -222,7 +248,7 @@ function Spinner({ isDone }: { isDone: boolean }) {
   return (
     <svg viewBox="0 0 24 24" className="size-7 fill-none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {isDone ? (
-        <g stroke="#5bd272"><circle cx="12" cy="12" r="9" /><motion.path d="m7.5 12.500 3 3L16.500 9.500" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.3 }} /></g>
+        <g stroke="#5bd272"><circle cx="12" cy="12" r="9" /><motion.path d="m7.5 12.500 3 3L16.500 9.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.3 }} /></g>
       ) : (
         <circle cx="12" cy="12" r="9" stroke="#3d8dff" strokeDasharray="40 17" className="origin-center animate-spin" />
       )}

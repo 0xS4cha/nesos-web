@@ -60,6 +60,10 @@ The island measures its content and animates to that size with Motion. Inside it
 
 Its look follows the app: the springs of `IslandAnimation`, and in `src/index.css` the whites of `IslandStyle.swift` (`ink-*`, `surface-*`) and the continuous corners, where the browser can draw them. In the island, `WidgetFace` is live: values roll, rows slide and the chart bends when the content changes.
 
+## The day
+
+`Story` is one day, from the first song to the film of the evening. `DAY` lists its moments: the hour, the colours of the sky and the scene of the island. The clock and the sun follow the scroll, the sky and the words change with the moment. With Reduce Motion, both only take the place of the current moment. When the download shows, the timer waits in a bubble beside the island, as in the app.
+
 ## Transitions
 
 `Passage` draws them with GSAP. `go()` in the router picks one:
