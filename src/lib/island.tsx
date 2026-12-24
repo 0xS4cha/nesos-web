@@ -3,7 +3,7 @@ import { ScrollTrigger, useGSAP } from "./gsap";
 import { useSite } from "./router";
 import type { WidgetContent } from "./widgets";
 
-export type Scene = "idle" | "player" | "call" | "timer" | "file" | "event" | "companion" | "notify" | "run" | "done" | "ask" | "widget";
+export type Scene = "idle" | "player" | "call" | "timer" | "file" | "event" | "message" | "companion" | "notify" | "run" | "done" | "ask" | "widget";
 export type WidgetScene = { key: string; content: WidgetContent; act?: (action: string, typed: string) => void };
 
 type IslandState = {

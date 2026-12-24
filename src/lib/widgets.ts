@@ -1,4 +1,3 @@
-import catalogue from "../widgets.json";
 import type { Pair } from "../strings";
 
 type Tint = keyof typeof tints;
@@ -11,10 +10,6 @@ export type Widget = {
   id: string; author: string; category: string; requires: string[]; contacts: string[]; name: Pair; description: Pair;
   options: { type: string; title: Pair }[]; lines: number; examples: [WidgetContent, WidgetContent];
 };
-
-export const widgets = catalogue as unknown as Widget[];
-export const widgetOf = (id: string) => widgets.find((widget) => widget.id === id);
-export const codeOf = (id: string) => `https://github.com/0xS4cha/nesos-widgets/blob/main/widgets/${id}/${id}.sh`;
 
 /** The colours a widget can name, as they look on black. */
 const tints = {

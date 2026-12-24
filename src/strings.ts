@@ -2,8 +2,8 @@
 export type Pair = readonly [en: string, fr: string];
 
 export const strings = {
-  story: ["Demo steps", "Étapes de la démo"],
-  stepMusic: ["Music", "Musique"], stepCall: ["Calls", "Appels"], stepTimer: ["Timer", "Minuteur"], stepFile: ["Files", "Fichiers"], stepEvent: ["Meetings", "Réunions"],
+  story: ["A day with Nesos", "Une journée avec Nesos"],
+  stepMusic: ["Music", "Musique"], stepCall: ["Calls", "Appels"], stepTimer: ["Timer", "Minuteur"], stepFile: ["Files", "Fichiers"], stepEvent: ["Meetings", "Réunions"], stepMessage: ["Messages", "Messages"],
   title: ["Nesos: free live island for your Mac's notch", "Nesos : une île gratuite pour l'encoche de ton Mac"],
   description: ["Like the iPhone's Dynamic Island, on your Mac: music, calls, timers, downloads and meetings around the notch. Free and open source, for macOS 14 or later.", "Comme la Dynamic Island de l'iPhone, sur ton Mac : musique, appels, minuteurs et rendez-vous autour de l'encoche. Gratuit et open source, dès macOS 14."],
   skip: ["Skip to the content", "Aller au contenu"],
@@ -28,11 +28,15 @@ export const strings = {
   heroTitle: ["Give your notch a job.", "Donne un rôle à ton encoche."],
   heroText: ["Nesos shows what is happening on your Mac around its notch: the song, the call, the timer, the download. Free and open source.", "Nesos affiche autour de l'encoche ce qui se passe sur ton Mac : la musique, l'appel, le minuteur, le téléchargement. Gratuit et open source."],
   musicTitle: ["Follow the song, line by line.", "Suis la chanson, phrase par phrase."],
-  musicText: ["The player opens from the notch, with lyrics in time with the track. In Apple Music, you can also save a favourite or fill a playlist.", "Le lecteur s'ouvre depuis l'encoche, avec les paroles en rythme. Dans Apple Music, tu peux aussi ajouter un favori ou remplir une playlist."],
+  musicText: ["The day starts with a song. The player opens from the notch, with lyrics in time with the track. In Apple Music, you can also save a favourite or fill a playlist.", "La journée commence par une chanson. Le lecteur s'ouvre depuis l'encoche, avec les paroles en rythme. Dans Apple Music, tu peux aussi ajouter un favori ou remplir une playlist."],
   musicTry: ["The notch above works. Press pause.", "L'encoche en haut fonctionne. Mets sur pause."],
   callTitle: ["Mute yourself from any app.", "Coupe ton micro depuis n'importe quelle app."],
   callText: ["During a call, the notch keeps its length and a mute button in sight. No need to find the right window first.", "Pendant un appel, l'encoche garde sa durée et un bouton micro sous tes yeux. Plus besoin de retrouver la bonne fenêtre."],
   callTry: ["Try the mute button.", "Essaie de couper le micro."],
+  messageTitle: ["Read the message, stay in your work.", "Lis le message sans quitter ton travail."],
+  messageText: ["Messages, WhatsApp, Slack or Discord: what people write shows in the notch, then leaves. You can hide the text in Settings.", "Messages, WhatsApp, Slack ou Discord : ce qu'on t'écrit s'affiche dans l'encoche, puis s'en va. Tu peux masquer le texte dans les réglages."],
+  messageTry: ["Open the message.", "Ouvre le message."],
+  messageBody: ["Lunch at one? I found a place.", "On déjeune à 13 h ? J'ai trouvé où."], messageOpen: ["Open", "Ouvrir"], messageOpened: ["The real button opens the app", "Le vrai bouton ouvre l'app"],
   timerTitle: ["Start a timer and get back to work.", "Lance un minuteur et reprends ton travail."],
   timerText: ["The time left stays in the notch. If something else needs the space, the timer waits in a bubble beside it.", "Le temps restant s'affiche dans l'encoche. Si autre chose a besoin de la place, le minuteur attend dans une bulle à côté."],
   timerTry: ["Add a minute.", "Ajoute une minute."],

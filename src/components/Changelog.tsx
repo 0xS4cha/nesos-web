@@ -1,8 +1,12 @@
 import { useRef } from "react";
-import { latest, versions, type Release } from "../lib/download";
+import { latest, type Release } from "../lib/download";
 import { useLang } from "../lib/i18n";
 import { useScene } from "../lib/island";
+import releases from "../releases.json";
 import { DownloadLink, rich } from "./ui";
+
+/** Newest first. */
+const versions = releases as Release[];
 
 export function Changelog() {
   const { t, lang } = useLang();

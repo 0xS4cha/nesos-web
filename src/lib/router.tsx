@@ -3,13 +3,15 @@ import { flushSync } from "react-dom";
 import { strings } from "../strings";
 import { ScrollTrigger } from "./gsap";
 import { translate, type Lang } from "./translate";
-import { widgetOf, widgets } from "./widgets";
+import names from "../widgets.json?names";
+import { load } from "./pages";
 
 export type Route = { page: "home" } | { page: "download" } | { page: "changelog" } | { page: "privacy" } | { page: "widgets" } | { page: "widget"; id: string };
 export type Place = { lang: Lang; route: Route };
 
 const base = import.meta.env.BASE_URL;
-export const routes: Route[] = [{ page: "home" }, { page: "download" }, { page: "changelog" }, { page: "privacy" }, { page: "widgets" }, ...widgets.map(({ id }) => ({ page: "widget", id }) as const)];
+export const nameOf = (id: string) => names.find((widget) => widget.id === id)?.name;
+export const routes: Route[] = [{ page: "home" }, { page: "download" }, { page: "changelog" }, { page: "privacy" }, { page: "widgets" }, ...names.map(({ id }) => ({ page: "widget", id }) as const)];
 
 /** The address of a page, without the folder the site is in. */
 export function pathOf({ lang, route }: Place) {
@@ -24,18 +26,11 @@ export function placeOf(pathname: string): Place {
   const [section, id] = lang === "fr" ? parts.slice(1) : parts;
   if (section === "download" || section === "changelog" || section === "privacy") return { lang, route: { page: section } };
   if (section !== "widgets") return { lang, route: { page: "home" } };
-  return { lang, route: id && widgetOf(id) ? { page: "widget", id } : { page: "widgets" } };
+  return { lang, route: id && nameOf(id) ? { page: "widget", id } : { page: "widgets" } };
 }
 
-export function headOf({ lang, route }: Place) {
-  if (route.page === "home") return { title: translate(strings.title, lang), description: translate(strings.description, lang) };
-  if (route.page === "download") return { title: translate(strings.downloadPageTitle, lang), description: translate(strings.downloadPageText, lang) };
-  if (route.page === "changelog") return { title: translate(strings.changelogPageTitle, lang), description: translate(strings.changelogPageText, lang) };
-  if (route.page === "privacy") return { title: translate(strings.privacyPageTitle, lang), description: translate(strings.privacyPageText, lang) };
-  if (route.page === "widgets") return { title: translate(strings.hubPageTitle, lang), description: translate(strings.hubText, lang).replace("{count}", String(widgets.length)) };
-  const widget = widgetOf(route.id)!;
-  return { title: translate(strings.widgetPageTitle, lang).replace("{name}", translate(widget.name, lang)), description: `${translate(widget.description, lang)} ${translate(strings.widgetPageText, lang)}` };
-}
+const titles = { home: strings.title, download: strings.downloadPageTitle, changelog: strings.changelogPageTitle, privacy: strings.privacyPageTitle, widgets: strings.hubPageTitle, widget: strings.widgetPageTitle };
+export const titleOf = ({ lang, route }: Place) => translate(titles[route.page], lang).replace("{name}", () => (route.page === "widget" ? translate(nameOf(route.id)!, lang) : ""));
 
 /** Plays a transition and calls `swap` when the page can change. "pour" covers the screen, "swallow" moves the clicked tile into the island, "cut" fades. */
 export type Passage = (swap: () => void, kind: "pour" | "swallow" | "cut", from?: DOMRect) => void;
@@ -72,7 +67,9 @@ export function SiteProvider({ initial, children }: { initial: Place; children: 
     setPlace((current) => ({ ...current, lang }));
   }, []);
 
-  const go = useCallback<Site["go"]>((route, { hash, from } = {}) => {
+  const go = useCallback<Site["go"]>(async (route, { hash, from } = {}) => {
+    // Offline, or after the site changed, the file of the page can be missing: the browser then opens the page itself.
+    try { await load(route.page); } catch { return location.assign(hrefOf({ lang: now.current.lang, route }) + (hash ? `#${hash}` : "")); }
     const { route: here } = now.current;
     const swap = () => {
       const { lang } = now.current;
@@ -92,8 +89,11 @@ export function SiteProvider({ initial, children }: { initial: Place; children: 
     if (history.state?.y) land(history.state.y);
     else if (location.hash) land(0, location.hash.slice(1));
     const keep = () => history.replaceState({ y: scrollY }, "");
-    const back = (event: PopStateEvent) => {
+    const back = async (event: PopStateEvent) => {
       const next = placeOf(location.pathname);
+      try { await load(next.route.page); } catch { return location.reload(); }
+      // Another step back or forward came in the meantime.
+      if (pathOf(placeOf(location.pathname)) !== pathOf(next)) return;
       const isSamePage = pathOf({ ...next, lang: "en" }) === pathOf({ ...now.current, lang: "en" });
       flushSync(() => setPlace(next));
       if (!isSamePage || location.hash) land(event.state?.y ?? 0, event.state ? undefined : location.hash.slice(1));
@@ -105,7 +105,7 @@ export function SiteProvider({ initial, children }: { initial: Place; children: 
 
   useEffect(() => {
     document.documentElement.lang = place.lang;
-    document.title = headOf(place).title;
+    document.title = titleOf(place);
   }, [place]);
 
   const value = useMemo(() => ({ ...place, setLang, go, passage }), [place, setLang, go]);
@@ -115,11 +115,13 @@ export function SiteProvider({ initial, children }: { initial: Place; children: 
 type GoProps = ComponentProps<"a"> & { to: Route; hash?: string; /** Selector, inside the link, of the element that flies into the island. */ swallows?: string };
 
 /** A link to another page of the site. */
-export function Go({ to, hash, swallows, onClick, ...props }: GoProps) {
+export function Go({ to, hash, swallows, onClick, onPointerEnter, onFocus, ...props }: GoProps) {
   const { lang, route, go } = useSite();
   const isHere = to.page === route.page && (to.page !== "widget" || to.id === (route as { id: string }).id);
+  const prepare = () => { load(to.page).catch(() => {}); };
   return (
     <a
+      onPointerEnter={(event) => { onPointerEnter?.(event); prepare(); }} onFocus={(event) => { onFocus?.(event); prepare(); }}
       href={isHere && hash ? `#${hash}` : hrefOf({ lang, route: to }) + (hash ? `#${hash}` : "")} aria-current={isHere && !hash ? "page" : undefined}
       onClick={(event) => {
         onClick?.(event);
