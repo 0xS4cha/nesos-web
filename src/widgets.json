@@ -2216,6 +2216,172 @@
   ]
  },
  {
+  "id": "toggl-track",
+  "author": "0xS4cha",
+  "category": "Everyday",
+  "requires": [
+   "curl",
+   "jq"
+  ],
+  "contacts": [
+   "api.track.toggl.com",
+   "focus.toggl.com"
+  ],
+  "name": [
+   "Toggl Track",
+   "Toggl Track"
+  ],
+  "description": [
+   "Your time today and this week. Start, stop or resume a timer from the notch.",
+   "Ton temps du jour et de la semaine. Lance, arrête ou reprends un chrono depuis l’encoche."
+  ],
+  "options": [
+   {
+    "type": "secret",
+    "title": [
+     "API token",
+     "Jeton d'API"
+    ]
+   },
+   {
+    "type": "text",
+    "title": [
+     "Hours a day",
+     "Heures par jour"
+    ]
+   }
+  ],
+  "lines": 185,
+  "examples": [
+   {
+    "title": "Toggl Track",
+    "icon": "stopwatch.fill",
+    "color": "pink",
+    "value": "4 h 25",
+    "caption": "today · week 21 h 40",
+    "compact": "0:48",
+    "chart": [
+     5.2,
+     0,
+     0,
+     6.1,
+     7.25,
+     3.9,
+     4.42
+    ],
+    "progress": 0.63,
+    "rows": [
+     {
+      "label": "Home page",
+      "icon": "stop.circle.fill",
+      "color": "red",
+      "value": "48 min",
+      "action": "stop"
+     },
+     {
+      "label": "Weekly meeting",
+      "icon": "play.circle.fill",
+      "color": "pink",
+      "action": "start:1",
+      "value": "Studio · 1 h 00"
+     },
+     {
+      "label": "Invoices",
+      "icon": "play.circle.fill",
+      "color": "pink",
+      "action": "start:2",
+      "value": "Admin · 35 min"
+     },
+     {
+      "label": "Emails",
+      "icon": "play.circle.fill",
+      "color": "pink",
+      "action": "start:3",
+      "value": "2 h 02"
+     }
+    ],
+    "input": {
+     "action": "new",
+     "placeholder": "What are you working on?"
+    },
+    "buttons": [
+     {
+      "title": "Stop",
+      "action": "stop"
+     },
+     {
+      "title": "Toggl",
+      "url": "https://track.toggl.com/timer"
+     }
+    ],
+    "refresh": 60
+   },
+   {
+    "title": "Toggl Track",
+    "icon": "stopwatch.fill",
+    "color": "pink",
+    "value": "4 h 25",
+    "caption": "aujourd’hui · sem. 21 h 40",
+    "compact": "0:48",
+    "chart": [
+     5.2,
+     0,
+     0,
+     6.1,
+     7.25,
+     3.9,
+     4.42
+    ],
+    "progress": 0.63,
+    "rows": [
+     {
+      "label": "Page d’accueil",
+      "icon": "stop.circle.fill",
+      "color": "red",
+      "value": "48 min",
+      "action": "stop"
+     },
+     {
+      "label": "Réunion d’équipe",
+      "icon": "play.circle.fill",
+      "color": "pink",
+      "action": "start:1",
+      "value": "Studio · 1 h 00"
+     },
+     {
+      "label": "Factures",
+      "icon": "play.circle.fill",
+      "color": "pink",
+      "action": "start:2",
+      "value": "Admin · 35 min"
+     },
+     {
+      "label": "E-mails",
+      "icon": "play.circle.fill",
+      "color": "pink",
+      "action": "start:3",
+      "value": "2 h 02"
+     }
+    ],
+    "input": {
+     "action": "new",
+     "placeholder": "Sur quoi travailles-tu ?"
+    },
+    "buttons": [
+     {
+      "title": "Arrêter",
+      "action": "stop"
+     },
+     {
+      "title": "Toggl",
+      "url": "https://track.toggl.com/timer"
+     }
+    ],
+    "refresh": 60
+   }
+  ]
+ },
+ {
   "id": "top-apps",
   "author": "0xS4cha",
   "category": "System",
