@@ -1,5 +1,29 @@
 [
  {
+  "version": "0.16.0",
+  "date": "2026-12-24",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.16.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.16.0/Nesos-0.16.0.dmg",
+  "size": 5704228,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Widgets that move**: when a widget refreshes, its numbers roll, its chart bends and its rows slide to their new place",
+     "- **Loading**: a widget shows its outline while it starts, and the refresh icon turns while its script runs",
+     "- **Look**: the island has the smooth corners of macOS, and the same whites and corners on every page",
+     "- **Accessibility**: the island follows Increase Contrast, and the bars of the player and the lyrics follow Reduce Motion"
+    ]
+   },
+   {
+    "title": "Fixed",
+    "lines": [
+     "- **Messages**: those of Discord show in the notch, as macOS writes its name in another way than Nesos expected"
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.15.1",
   "date": "2026-12-24",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.15.1",
