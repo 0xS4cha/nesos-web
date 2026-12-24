@@ -1,5 +1,22 @@
 [
  {
+  "version": "0.18.0",
+  "date": "2026-12-24",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.18.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.18.0/Nesos-0.18.0.dmg",
+  "size": 5773487,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Widgets that count by the second**: a widget can show the time spent since a moment, in the island, on the desktop and on the lock screen. Its script does not run more often for that",
+     "- **Toggl Track**: the new widget of the gallery uses it. Start, stop or resume a timer from the notch, and pin it to see it run in the closed island",
+     "- **For authors**: print `since`, [as explained in the guide](https://github.com/0xS4cha/nesos/blob/main/docs/widgets.md#time-spent). `nesos widget check` knows it too"
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.17.1",
   "date": "2026-12-24",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.17.1",
