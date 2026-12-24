@@ -1,5 +1,28 @@
 [
  {
+  "version": "0.17.0",
+  "date": "2026-12-24",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.17.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.17.0/Nesos-0.17.0.dmg",
+  "size": 5758385,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Three more languages**: Nesos now speaks German, Italian and Brazilian Portuguese, besides English, French and Spanish. It follows the language of your Mac",
+     "- **Help us improve them**: no native speaker has read these three yet. If a sentence sounds wrong, [tell us on GitHub](https://github.com/0xS4cha/nesos/issues)"
+    ]
+   },
+   {
+    "title": "Fixed",
+    "lines": [
+     "- **Settings**: in French, the names of some features were cut in the sidebar",
+     "- **Spanish**: a few sentences were still in English"
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.16.0",
   "date": "2026-12-24",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.16.0",
