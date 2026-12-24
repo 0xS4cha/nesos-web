@@ -3,7 +3,8 @@ import { useLang } from "../lib/i18n";
 import { isMac } from "../lib/download";
 import { useScene, useWidgetScene } from "../lib/island";
 import { Go } from "../lib/router";
-import { act, codeOf, tell, widgetOf, widgets } from "../lib/widgets";
+import { codeOf, widgetOf, widgets } from "../lib/catalogue";
+import { act, tell } from "../lib/widgets";
 import { button, GetNesos } from "./ui";
 import { WidgetTile } from "./WidgetTile";
 

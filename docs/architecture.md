@@ -13,7 +13,7 @@ nesos-widgets ───┘ npm run widgets
 
 | Path | Content |
 |---|---|
-| `src/App.tsx` | the parts of each page |
+| `src/App.tsx`, `src/components/HomePage.tsx` | what every page has, and the parts of the home page |
 | `src/strings.ts` | every text, as `[English, French]` |
 | `src/index.css` | theme: sizes, colours, column layouts |
 | `src/widgets.json` | copy of the widgets, written by `sync-widgets.mjs` |
@@ -23,6 +23,8 @@ nesos-widgets ───┘ npm run widgets
 | `src/lib/i18n.tsx`, `translate.ts` | language |
 | `src/lib/island.tsx` | which scene the island shows |
 | `src/lib/demo.ts` | state of the song, call, timer and download in the demos |
+| `src/lib/pages.ts` | the file of each page, fetched when a link to it is pointed at |
+| `src/lib/catalogue.ts` | every widget with its samples, for the widget pages |
 | `src/lib/widgets.ts` | reading a widget's JSON, and its sample actions |
 | `src/lib/companion.ts` | shape of the companion, computed like the app does |
 | `src/components/Island.tsx` | the island and its scenes |
@@ -47,6 +49,8 @@ nesos-widgets ───┘ npm run widgets
 | `/widgets/<id>/` | one widget |
 
 French pages have the same addresses under `/fr/`. `routes` in `src/lib/router.tsx` lists them all, and `prerender.mjs` writes one file for each, in both languages. Links inside the site use the `Go` component.
+
+A visitor only gets the script of the page they open. `vite.config.ts` also cuts the long lists: `widgets.json?names` holds the names, `widgets.json?band` the widgets of the home page and `releases.json?latest` the version to download. Import the whole lists only from the pages that show them. `prerender.mjs` announces the files of each page in its HTML, and `public/_headers` lets browsers keep them.
 
 ## The island
 

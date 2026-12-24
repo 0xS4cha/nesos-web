@@ -1,10 +1,9 @@
-import releases from "../releases.json";
+import newest from "../releases.json?latest";
 
 export type Release = { version: string; date: string; page: string; dmg: string | null; size: number | null; sections: { title: string; lines: string[] }[] };
 
-/** Newest first. Written by sync-releases.mjs, which checks that the first one has a disk image. */
-export const versions = releases as Release[];
-export const latest = versions[0] as Release & { dmg: string; size: number };
+/** sync-releases.mjs checks that it has a disk image. */
+export const latest = newest;
 
 let started = false;
 /** Whether this visit started the download, so that the page can say so. */

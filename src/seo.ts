@@ -1,8 +1,8 @@
 import { REPO } from "./components/ui";
 import { latest } from "./lib/download";
-import { headOf, hrefOf, routes, type Place } from "./lib/router";
+import { hrefOf, routes, titleOf, type Place } from "./lib/router";
 import { translate, type Lang } from "./lib/translate";
-import { codeOf, widgetOf } from "./lib/widgets";
+import { codeOf, widgetOf, widgets } from "./lib/catalogue";
 import share from "./share.json";
 import { faq, strings } from "./strings";
 
@@ -11,6 +11,13 @@ const origin = (process.env.SITE_URL ?? "https://nesos.sacha-dev.me").replace(/\
 const file = (name: string) => `${origin}${import.meta.env.BASE_URL}${name}`;
 const urlOf = (place: Place) => origin + hrefOf(place);
 const text = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+
+function headOf(place: Place) {
+  const { lang, route } = place, title = titleOf(place);
+  if (route.page === "widget") return { title, description: `${translate(widgetOf(route.id)!.description, lang)} ${translate(strings.widgetPageText, lang)}` };
+  const texts = { home: strings.description, download: strings.downloadPageText, changelog: strings.changelogPageText, privacy: strings.privacyPageText, widgets: strings.hubText };
+  return { title, description: translate(texts[route.page], lang).replace("{count}", String(widgets.length)) };
+}
 
 const app = { "@id": `${origin}/#app` }, author = { "@type": "Person", name: "0xS4cha", url: "https://github.com/0xS4cha" };
 
