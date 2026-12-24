@@ -1,5 +1,37 @@
 [
  {
+  "version": "0.15.0",
+  "date": "2026-12-24",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.15.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.15.0/Nesos-0.15.0.dmg",
+  "size": 5631764,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Images in widgets**: covers and photos, only from the sites a widget declares. Update Steam games and Free games on Epic in Settings › Widgets to see them",
+     "- **Stop a recording from the island**: a button on the card of a recording made with ⇧⌘5. It needs Accessibility",
+     "- **Hide over full-screen videos**: an option in Settings › General, off at first. By @JusDeTomat",
+     "- **For authors**: `nesos widget new` makes a widget that works at once, and `nesos widget check` names what is wrong in one. [How they work](https://github.com/0xS4cha/nesos/blob/main/docs/widgets.md)"
+    ]
+   },
+   {
+    "title": "Fixed",
+    "lines": [
+     "- The timer works again after you turn it off and on, or change profile",
+     "- The bars stop when you pause, and times over an hour stay on one line",
+     "- The percentage of a download moves in the closed island",
+     "- The sound of a screenshot no longer shows the microphone with some headsets",
+     "- Ploc no longer sticks to the corner of an open floating island",
+     "- A profile no longer stays on when its Focus ended while Nesos was closed",
+     "- One closed GitHub repository no longer hides the others",
+     "- Events just after midnight are announced, and messages no longer stop after many notifications without text",
+     "- Nesos uses less memory when it runs for a long time"
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.14.0",
   "date": "2026-12-23",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.14.0",
