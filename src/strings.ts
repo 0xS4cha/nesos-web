@@ -50,7 +50,7 @@ export const strings = {
   moreTitle: ["Turn on only what you use.", "Active seulement ce qui te sert."],
   moreText: ["Nesos starts with the essentials. The rest is in Settings, one switch per feature.", "Nesos démarre avec l'essentiel. Le reste est dans les réglages, un interrupteur par fonction."],
   moreTabs: ["Pages of the island", "Pages de l'île"],
-  moreNote: ["Captures of the app, with sample content.", "Captures de l'app en anglais, avec du contenu d'exemple. Nesos est aussi en français et en espagnol."],
+  moreNote: ["Captures of the app, with sample content. Nesos also speaks French, German, Italian, Portuguese (Brazil) and Spanish.", "Captures de l'app en anglais, avec du contenu d'exemple. Nesos est aussi en français, en espagnol, en allemand, en italien et en portugais du Brésil."],
   lockTitle: ["See the timer without unlocking.", "Vois le minuteur sans déverrouiller."],
   lockText: ["A glass card shows the music, a timer or your next event. You can also stop the notch from opening while the Mac is locked.", "Une carte en verre affiche la musique, un minuteur ou ton prochain rendez-vous. Tu peux aussi empêcher l'encoche de s'ouvrir quand le Mac est verrouillé."],
   lockAlt: ["Illustration of the lock screen: under the clock, a glass card shows a timer, with the player and the calendar beside it", "Illustration de l'écran verrouillé : sous l'heure, une carte en verre affiche un minuteur, avec le lecteur et le calendrier à côté"],
