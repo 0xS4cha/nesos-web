@@ -14,8 +14,8 @@ export const leaves: Fact[] = [
     "The list, and the code of the widgets you look at, come from GitHub.",
     "La liste, et le code des widgets que tu regardes, viennent de GitHub."] },
   { name: ["The widgets you install", "Les widgets que tu installes"], when: ["Only if you install some", "Seulement si tu en installes"], text: [
-    "A widget is a script, and it can contact a service: the weather one asks open-meteo.com, for example. The page of each widget in the gallery names the sites it contacts, and you can read its code before you install it.",
-    "Un widget est un script, et il peut contacter un service : celui de la météo demande à open-meteo.com, par exemple. La page de chaque widget de la galerie nomme les sites qu'il contacte, et tu peux lire son code avant de l'installer."] },
+    "A widget is a script, and it can contact a service: the weather one asks open-meteo.com, for example. The page of each widget in the gallery names the sites it contacts, and you can read its code before you install it. Since version 0.15.0, a widget can show images: Nesos downloads them itself, only from the sites the widget names.",
+    "Un widget est un script, et il peut contacter un service : celui de la météo demande à open-meteo.com, par exemple. La page de chaque widget de la galerie nomme les sites qu'il contacte, et tu peux lire son code avant de l'installer. Depuis la version 0.15.0, un widget peut afficher des images : Nesos les télécharge lui-même, seulement depuis les sites que nomme le widget."] },
   { name: ["GitHub Actions", "GitHub Actions"], when: ["Off until you turn it on", "Inactif tant que tu ne l'actives pas"], text: [
     "Nesos asks for your repositories and their builds through `gh`, GitHub's own command. It uses the account you signed in with there, and Nesos never reads its key.",
     "Nesos demande tes dépôts et leurs builds à travers `gh`, la commande de GitHub. Elle utilise le compte que tu y as connecté, et Nesos ne lit jamais sa clé."] },
@@ -25,9 +25,9 @@ export const permissions: Fact[] = [
   { name: ["Full Disk Access", "Accès complet au disque"], when: ["Messages, Focus", "Messages, Concentration"], text: [
     "macOS has no smaller permission for this. Nesos uses it to read two things: the notifications macOS keeps, to show new messages, and the state of your Focus. It opens the notifications without being able to change them, and does not keep a copy.",
     "macOS n'a pas d'autorisation plus petite pour ça. Nesos s'en sert pour lire deux choses : les notifications que garde macOS, pour afficher les nouveaux messages, et l'état de ta concentration. Il ouvre les notifications sans pouvoir les modifier, et n'en garde pas de copie."] },
-  { name: ["Accessibility", "Accessibilité"], when: ["Volume and brightness keys, calls, cleaning mode", "Touches de volume et de luminosité, appels, mode nettoyage"], text: [
-    "To catch the volume and brightness keys, and to press the mute button of your call app. Nesos does not receive what you type. The one exception is cleaning mode, which blocks every key and click for as long as it lasts, and keeps none of them.",
-    "Pour capter les touches de volume et de luminosité, et pour appuyer sur le bouton muet de ton app d'appel. Nesos ne reçoit pas ce que tu tapes. La seule exception est le mode nettoyage, qui bloque toutes les touches et tous les clics tant qu'il dure, et n'en garde aucun."] },
+  { name: ["Accessibility", "Accessibilité"], when: ["Volume and brightness keys, calls, screen recording, cleaning mode", "Touches de volume et de luminosité, appels, enregistrement d'écran, mode nettoyage"], text: [
+    "To catch the volume and brightness keys, to press the mute button of your call app, and to stop a screen recording when you click the button for it. Nesos does not receive what you type. The one exception is cleaning mode, which blocks every key and click for as long as it lasts, and keeps none of them.",
+    "Pour capter les touches de volume et de luminosité, pour appuyer sur le bouton muet de ton app d'appel, et pour arrêter un enregistrement d'écran quand tu cliques sur le bouton prévu. Nesos ne reçoit pas ce que tu tapes. La seule exception est le mode nettoyage, qui bloque toutes les touches et tous les clics tant qu'il dure, et n'en garde aucun."] },
   { name: ["Bluetooth", "Bluetooth"], when: ["Bluetooth", "Bluetooth"], text: [
     "To show your headphones and other devices when they connect, with their battery.",
     "Pour afficher ton casque et tes autres appareils quand ils se connectent, avec leur batterie."] },
