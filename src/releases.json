@@ -1,5 +1,32 @@
 [
  {
+  "version": "0.19.0",
+  "date": "2026-12-25",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.19.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.19.0/Nesos-0.19.0.dmg",
+  "size": 6003182,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Several timers at once**: up to ten, each with a name such as \"Pasta\" or \"Laundry\". The first to end is in the notch, the next in the bubble",
+     "- **Messages that wait for you**: grouped by conversation, and a page keeps the last ones. In memory only, and out of sight while the Mac is locked",
+     "- **Search in Settings**: ⌘F, then \"lyrics\" or \"brightness\", leads to the right page",
+     "- **Search in the clipboard**: type, press Return, and the first result is copied",
+     "- **Back up your settings**: a file to export and import, for another Mac, without your secret keys. A profile can be shared alone"
+    ]
+   },
+   {
+    "title": "Fixed",
+    "lines": [
+     "- A call no longer shows its microphone and camera a second time in the bubble. A green dot on the call says that the camera is on",
+     "- The timer's ruler could open on the first minute instead of the one set",
+     "- The button that clears the clipboard history had the wrong name in five languages"
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.18.0",
   "date": "2026-12-24",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.18.0",
