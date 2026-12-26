@@ -1,5 +1,25 @@
 [
  {
+  "version": "0.20.0",
+  "date": "2026-12-26",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.20.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.20.0/Nesos-0.20.0.dmg",
+  "size": 6292927,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Copy, then act**: copy a link, a street address or an email address to open it from the island. A copied colour shows its swatch, and copies again as HEX, RGB or HSL",
+     "- **A handier shelf**: point at a file to compress it. Pictures can also become JPEG, PNG or HEIC, or lighter. The new file goes beside the original, which stays as it is",
+     "- **Profiles on their own**: each can turn on at set hours, with an external display or with a Focus, and the one you had comes back afterwards",
+     "- **A livelier companion**: its eyes follow the pointer, it has gestures of its own, gets hungry on a low battery, hot with your Mac, and wears a headset on a call",
+     "- **Search in Settings goes to the setting itself**, and makes it blink",
+     "- **What's new**: after an update, a card shows the few things worth knowing, once. Settings › Updates shows it again"
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.19.0",
   "date": "2026-12-25",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.19.0",
