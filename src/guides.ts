@@ -27,7 +27,7 @@ export const contents: Record<GuideId, Guide> = {
             [["Free trial", "Essai gratuit"], ["Not needed", "Pas besoin"], ["48 hours", "48 heures"], ["72 hours", "72 heures"], ["Not needed", "Pas besoin"]],
             [["Open source", "Open source"], ["Yes, GPL-3.0", "Oui, GPL-3.0"], ["Not mentioned", "Non précisé"], ["Not mentioned", "Non précisé"], ["Yes, GPL-3.0", "Oui, GPL-3.0"]],
             [["macOS", "macOS"], ["14 or later", "14 ou plus récent"], ["14.6 or later", "14.6 ou plus récent"], ["15 or later", "15 ou plus récent"], ["14 or later", "14 ou plus récent"]],
-            [["Intel Mac", "Mac Intel"], ["No", "Non"], ["Classic only", "Classic seulement"], ["Not mentioned", "Non précisé"], ["Yes", "Oui"]],
+            [["Intel Mac", "Mac Intel"], ["Yes, in beta", "Oui, en bêta"], ["Classic only", "Classic seulement"], ["Not mentioned", "Non précisé"], ["Yes", "Oui"]],
             [["Mac without a notch", "Mac sans encoche"], ["Yes", "Oui"], ["Yes", "Oui"], ["Not mentioned", "Non précisé"], ["Not mentioned", "Non précisé"]],
           ],
         },
@@ -42,7 +42,7 @@ export const contents: Record<GuideId, Guide> = {
       {
         title: ["Choose another one if…", "Choisis-en une autre si…"],
         text: [
-          ["**You have an Intel Mac.** [Boring Notch](https://github.com/TheBoredTeam/boring.notch) is free and runs on it. NotchNook Classic does too.", "**Tu as un Mac Intel.** [Boring Notch](https://github.com/TheBoredTeam/boring.notch) est gratuit et tourne dessus. NotchNook Classic aussi."],
+          ["**You have an Intel Mac and don't want a beta.** Nesos has run on Intel only since version 0.21.0. [Boring Notch](https://github.com/TheBoredTeam/boring.notch), which is free, and NotchNook Classic support it too.", "**Tu as un Mac Intel et tu ne veux pas d'une bêta.** Nesos ne tourne sur Intel que depuis la version 0.21.0. [Boring Notch](https://github.com/TheBoredTeam/boring.notch), qui est gratuit, et NotchNook Classic le prennent aussi en charge."],
           ["**You want to convert documents and videos from the notch.** [NotchNook Pro](https://lo.cafe/notchnook) has a file converter for that. Nesos only converts and compresses pictures, and zips files.", "**Tu veux convertir des documents et des vidéos depuis l'encoche.** [NotchNook Pro](https://lo.cafe/notchnook) a un convertisseur pour ça. Nesos convertit et allège seulement les images, et compresse les fichiers."],
           ["**You would rather pay once for a commercial app.** [Alcove](https://tryalcove.com) is a one-time purchase, with updates included and a refund within 14 days.", "**Tu préfères payer une fois pour une app commerciale.** [Alcove](https://tryalcove.com) s'achète en une fois, avec les mises à jour comprises et un remboursement possible sous 14 jours."],
         ],
@@ -72,7 +72,7 @@ export const contents: Record<GuideId, Guide> = {
       {
         title: ["Which Macs work", "Quels Mac sont compatibles"],
         text: [
-          ["Nesos needs macOS 14 or later and Apple silicon, so an M1 chip or newer. An Intel Mac can't run the download.", "Nesos demande macOS 14 ou plus récent et une puce Apple, donc M1 ou plus récente. Le téléchargement ne marche pas sur un Mac Intel."],
+          ["Nesos needs macOS 14 or later. It runs on Apple silicon, so an M1 chip or newer, and on Intel Macs since version 0.21.0. Intel support is in beta: [tell us](https://github.com/0xS4cha/nesos/issues/new/choose) if something goes wrong.", "Nesos demande macOS 14 ou plus récent. Il tourne sur les puces Apple, donc M1 ou plus récentes, et sur les Mac Intel depuis la version 0.21.0. Le support d'Intel est en bêta : [dis-le-nous](https://github.com/0xS4cha/nesos/issues/new/choose) si quelque chose ne va pas."],
         ],
       },
     ],

@@ -32,7 +32,7 @@ function dataOf(place: Place) {
   if (route.page === "home") {
     return [site, { ...page, mainEntity: app }, {
       "@type": "SoftwareApplication", ...app, name: "Nesos", description, url, applicationCategory: "UtilitiesApplication",
-      operatingSystem: "macOS 14", processorRequirements: "Apple silicon", isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      operatingSystem: "macOS 14", processorRequirements: "Apple silicon or Intel", isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
       downloadUrl: latest.dmg, softwareVersion: latest.version, sameAs: REPO, license: "https://www.gnu.org/licenses/gpl-3.0.html", image: file("icon.png"), screenshot: file(`share-home-${lang}.png`), author,
     }, {
       "@type": "FAQPage", inLanguage: lang,
