@@ -6,7 +6,7 @@ import { useSite, type Passage as Play } from "../lib/router";
 const INKS = ["#faa652", "#f58fb8", "#5cadfc", "#000"];
 type Ink = { width: number; height: number; drop: number };
 
-/** Draws the transitions between pages. See `Passage` in lib/router.tsx for the kinds. */
+/** Draws the transitions between pages, and the end of the loading screen. See `Passage` in lib/router.tsx for the kinds. */
 export function Passage() {
   const { passage } = useSite();
   const svg = useRef<SVGSVGElement>(null), ball = useRef<HTMLDivElement>(null);
@@ -17,9 +17,11 @@ export function Passage() {
     const main = () => document.getElementById("main");
     const paths = gsap.utils.toArray<SVGPathElement>("path", svg.current);
 
-    const pour = (swap: () => void) => {
-      const inks: Ink[] = INKS.map(() => ({ width: 0, height: 0, drop: 0 }));
+    /** The inks, from the size of the island (0) to the whole screen (1), and the timeline that moves them. */
+    const spill = (full: 0 | 1) => {
+      const inks: Ink[] = INKS.map(() => ({ width: full, height: full, drop: 0 }));
       let notch = island();
+      const follow = () => { notch = island(); };
       const draw = () => {
         const W = innerWidth, H = innerHeight;
         inks.forEach((ink, index) => {
@@ -30,7 +32,21 @@ export function Passage() {
       };
       draw();
       const time = gsap.timeline({ onUpdate: draw, onComplete: () => { isBusy.current = false; gsap.set(svg.current, { autoAlpha: 0 }); } });
-      time.set(svg.current, { autoAlpha: 1 }, 0);
+      time.set(svg.current, { autoAlpha: 1 }, 0).timeScale(1.25);
+      // Up: it returns to the island, whose size may have changed with the page.
+      const rise = (start: number) => [...inks].reverse().forEach((ink, index) => {
+        const at = start + index * 0.06;
+        time.to(ink, { height: 0, duration: 0.58, ease: "power3.inOut", onUpdate: follow }, at)
+          .to(ink, { width: 0, duration: 0.42, ease: "power3.inOut" }, at + 0.2)
+          .to(ink, { drop: -innerHeight * 0.22, duration: 0.28, ease: "sine.in" }, at)
+          .to(ink, { drop: 0, duration: 0.3, ease: "sine.out" }, at + 0.28);
+      });
+      return { inks, time, follow, rise };
+    };
+    const eyes = svg.current!.querySelector("[data-look]")!, both = svg.current!.querySelectorAll("rect");
+
+    const pour = (swap: () => void) => {
+      const { inks, time, follow, rise } = spill(0);
       // Down: the shape widens, then grows to the bottom of the screen.
       inks.forEach((ink, index) => {
         const at = index * 0.065;
@@ -39,23 +55,28 @@ export function Passage() {
           .to(ink, { drop: innerHeight * 0.38, duration: 0.33, ease: "sine.in" }, at + 0.06)
           .to(ink, { drop: 0, duration: 0.27, ease: "sine.out" }, at + 0.39);
       });
-      const [eyes, both] = [svg.current!.querySelector("[data-look]"), svg.current!.querySelectorAll("rect")];
       time.fromTo(both, { scaleY: 0 }, { scaleY: 1, transformOrigin: "50% 50%", duration: 0.24, ease: "back.out(2)" }, 0.6)
         .fromTo(eyes, { x: 0, y: 0 }, { x: 26, duration: 0.22, ease: "power2.inOut" }, 0.8)
         .add(() => { swap(); }, 0.9)
         .to(both, { scaleY: 0.08, duration: 0.07, repeat: 1, yoyo: true }, 1.02)
         .to(eyes, { x: 0, y: -40, duration: 0.2, ease: "power2.in" }, 1.2)
         .to(both, { scaleY: 0, duration: 0.12 }, 1.28)
-        .add(() => { notch = island(); }, 1.22);
-      time.timeScale(1.25);
-      // Up: it returns to the island, whose size may have changed with the page.
-      [...inks].reverse().forEach((ink, index) => {
-        const at = 1.24 + index * 0.06;
-        time.to(ink, { height: 0, duration: 0.58, ease: "power3.inOut", onUpdate: () => { notch = island(); } }, at)
-          .to(ink, { width: 0, duration: 0.42, ease: "power3.inOut" }, at + 0.2)
-          .to(ink, { drop: -innerHeight * 0.22, duration: 0.28, ease: "sine.in" }, at)
-          .to(ink, { drop: 0, duration: 0.3, ease: "sine.out" }, at + 0.28);
-      });
+        .add(follow, 1.22);
+      rise(1.24);
+    };
+
+    /** The end of the loading screen, which index.css draws until here: the eyes look at the island, and the black returns to it. */
+    const opening = () => {
+      const { classList } = document.documentElement;
+      if (!classList.contains("is-opening")) { isBusy.current = false; return; }
+      const x = new DOMMatrix(getComputedStyle(eyes).transform).e, scaleY = new DOMMatrix(getComputedStyle(both[0]).transform).d;
+      const { time, rise } = spill(1);
+      gsap.set(svg.current, { autoAlpha: 1 });
+      classList.remove("is-opening");
+      time.fromTo(both, { scaleY }, { scaleY: 1, transformOrigin: "50% 50%", duration: 0.1 }, 0)
+        .fromTo(eyes, { x, y: 0 }, { x: 0, y: -40, duration: 0.26, ease: "power2.inOut" }, 0.04)
+        .to(both, { scaleY: 0, duration: 0.12 }, 0.22);
+      rise(0.2);
     };
 
     const swallow = (swap: () => void, from: DOMRect) => {
@@ -85,6 +106,12 @@ export function Passage() {
       else cut(swap);
     };
     passage.current = contextSafe!(play) as Play;
+    if (document.documentElement.classList.contains("is-opening")) {
+      isBusy.current = true;
+      // Long enough to see the eyes, even when the page is ready at once.
+      const seen = performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? performance.now();
+      gsap.delayedCall(Math.max(0, seen + 1000 - performance.now()) / 1000, contextSafe!(opening));
+    }
     return () => { passage.current = null; };
   });
 

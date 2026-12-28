@@ -11,6 +11,16 @@
 <link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!--head-->
+<!-- The first page of a visit opens from the black of the island: see "opening" in Passage.tsx. The page shows anyway if the script never comes. -->
+<script>
+try {
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches && !sessionStorage.getItem("opened")) {
+    sessionStorage.setItem("opened", "1");
+    document.documentElement.classList.add("is-opening");
+    setTimeout(function () { document.documentElement.classList.remove("is-opening"); }, 6000);
+  }
+} catch (error) {}
+</script>
 </head>
 <body>
 <div id="root"><!--app--></div>

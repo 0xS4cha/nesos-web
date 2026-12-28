@@ -81,6 +81,10 @@ Its look follows the app: the springs of `IslandAnimation`, and in `src/index.cs
 
 A click during a transition is ignored. The browser's back and forward buttons change the page at once and restore the scroll position. With reduced motion, every change is immediate.
 
+## The loading screen
+
+The first page of a visit opens from the black of the island, with the drawing of `pour`. A script in `index.html` adds `is-opening` to `<html>`, `src/index.css` shows the eyes at the first paint, and `Passage` plays the end once the page works. It shows once per tab (`opened` in `sessionStorage`), never with reduced motion, and leaves after 6 seconds if the script has not come. To see it again, open a new tab.
+
 ## The widget editor
 
 `read()` in `src/lib/widgets.ts` parses what the visitor types. It keeps only the keys the island can show and drops values of the wrong type. The text is never run as code or sent anywhere.
