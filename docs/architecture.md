@@ -31,6 +31,8 @@ nesos-widgets ───┘ npm run widgets
 | `src/components/Passage.tsx` | transitions between pages |
 | `src/components/HubPage.tsx`, `WidgetPage.tsx` | the widget pages |
 | `src/components/DownloadPage.tsx`, `Changelog.tsx` | how to install, and what each version changed |
+| `src/guide-names.ts`, `src/guides.ts` | the guides: their list, then their text |
+| `src/components/GuidePage.tsx` | the page of a guide |
 | `src/privacy.ts` | the facts of the privacy page. Change them with the code of Nesos |
 | `src/components/ShareCard.tsx` | the sharing picture of a widget |
 | `src/seo.ts` | tags for search engines and sharing, sitemap |
@@ -45,6 +47,7 @@ nesos-widgets ───┘ npm run widgets
 | `/download/` | the steps to install Nesos |
 | `/changelog/` | every version |
 | `/privacy/` | what Nesos reads, sends and keeps |
+| `/notchnook-alternative/`, `/mac-without-notch/`, `/macbook-notch/`, `/claude-code-notch/` | guides: one question each, for people who search without knowing Nesos |
 | `/widgets/` | gallery, widget editor, how to share |
 | `/widgets/<id>/` | one widget |
 

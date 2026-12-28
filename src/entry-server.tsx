@@ -10,7 +10,7 @@ export { robots, sitemap } from "./seo";
 
 await loadAll();
 /** The file of each page, which prerender.mjs announces to the browser. */
-const viewFiles = { home: "HomePage", download: "DownloadPage", changelog: "Changelog", privacy: "PrivacyPage", widgets: "HubPage", widget: "WidgetPage" };
+const viewFiles = { home: "HomePage", download: "DownloadPage", changelog: "Changelog", privacy: "PrivacyPage", widgets: "HubPage", guide: "GuidePage", widget: "WidgetPage" };
 const places: Place[] = routes.flatMap((route) => [{ lang: "en", route }, { lang: "fr", route }] as const);
 export const pages = places.map((place) => ({ path: pathOf(place), lang: place.lang, view: viewFiles[place.route.page], head: headTags(place), app: renderToString(<App place={place} />) }));
 

@@ -3,6 +3,7 @@ import { latest } from "./lib/download";
 import { hrefOf, routes, titleOf, type Place } from "./lib/router";
 import { translate, type Lang } from "./lib/translate";
 import { codeOf, widgetOf, widgets } from "./lib/catalogue";
+import { checkedOn, contents } from "./guides";
 import share from "./share.json";
 import { faq, strings } from "./strings";
 
@@ -15,6 +16,7 @@ const text = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "
 function headOf(place: Place) {
   const { lang, route } = place, title = titleOf(place);
   if (route.page === "widget") return { title, description: `${translate(widgetOf(route.id)!.description, lang)} ${translate(strings.widgetPageText, lang)}` };
+  if (route.page === "guide") return { title, description: translate(contents[route.id].description, lang) };
   const texts = { home: strings.description, download: strings.downloadPageText, changelog: strings.changelogPageText, privacy: strings.privacyPageText, widgets: strings.hubText };
   return { title, description: translate(texts[route.page], lang).replace("{count}", String(widgets.length)) };
 }
@@ -41,6 +43,12 @@ function dataOf(place: Place) {
     }];
   }
   if (route.page === "download" || route.page === "changelog" || route.page === "privacy") return [site, { ...page, about: app }];
+  if (route.page === "guide") {
+    return [site, { ...page, about: app }, {
+      "@type": "Article", headline: translate(contents[route.id].heading, lang), description, inLanguage: lang, mainEntityOfPage: { "@id": url },
+      image: file(imageOf(place).name), dateModified: checkedOn, author,
+    }];
+  }
   const path: [string, Place][] = [["Nesos", { lang, route: { page: "home" } }], [translate(strings.navWidgets, lang), { lang, route: { page: "widgets" } }]];
   if (route.page === "widget") path.push([translate(widgetOf(route.id)!.name, lang), place]);
   const trail = { "@type": "BreadcrumbList", itemListElement: path.map(([name, to], index) => ({ "@type": "ListItem", position: index + 1, name, item: urlOf(to) })) };
@@ -95,7 +103,8 @@ export const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${routes.flatMap((route) => (["en", "fr"] as const).map((lang) => {
     const place = { lang, route };
     const others = languages(place).map(([code, url]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${url}"/>`).join("");
-    return `<url><loc>${urlOf(place)}</loc>${others}</url>`;
+    const changed = route.page === "guide" ? `<lastmod>${checkedOn}</lastmod>` : "";
+    return `<url><loc>${urlOf(place)}</loc>${changed}${others}</url>`;
   })).join("\n")}
 </urlset>
 `;

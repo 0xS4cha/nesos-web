@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { gsap, MOVES, useGSAP } from "../lib/gsap";
 import { useLang } from "../lib/i18n";
 import { useScene } from "../lib/island";
+import { guides } from "../guide-names";
 import { Go } from "../lib/router";
 import { DownloadLink, REPO, Title } from "./ui";
 
@@ -29,7 +30,7 @@ export function End() {
 }
 
 export function Footer() {
-  const { t } = useLang();
+  const { t, say } = useLang();
   const link = "py-1 underline underline-offset-4 hover:no-underline";
   return (
     <footer className="flex flex-wrap justify-between gap-x-16 gap-y-6 px-edge pb-12 text-base">
@@ -41,6 +42,9 @@ export function Footer() {
         <Go className={link} to={{ page: "privacy" }}>{t("navPrivacy")}</Go>
         <Go className={link} to={{ page: "home" }} hash="support">{t("support")}</Go>
         <a className={link} href={`${REPO}/issues/new/choose`}>{t("report")}</a>
+      </nav>
+      <nav aria-label={t("guides")} className="flex flex-wrap gap-x-6 gap-y-2">
+        {guides.map(({ id, name }) => <Go key={id} className={link} to={{ page: "guide", id }}>{say(name)}</Go>)}
       </nav>
       <p className="max-w-[62ch] text-soft">{t("legal")}</p>
     </footer>

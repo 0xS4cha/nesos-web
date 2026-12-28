@@ -4,7 +4,7 @@ export type Pair = readonly [en: string, fr: string];
 export const strings = {
   story: ["A day with Nesos", "Une journée avec Nesos"],
   stepMusic: ["Music", "Musique"], stepCall: ["Calls", "Appels"], stepTimer: ["Timer", "Minuteur"], stepFile: ["Files", "Fichiers"], stepEvent: ["Meetings", "Réunions"], stepMessage: ["Messages", "Messages"],
-  title: ["Nesos: free live island for your Mac's notch", "Nesos : une île gratuite pour l'encoche de ton Mac"],
+  title: ["Free Dynamic Island for Mac, open source notch app · Nesos", "Dynamic Island sur Mac, gratuite et open source · Nesos"],
   description: ["Like the iPhone's Dynamic Island, on your Mac: music, calls, timers, downloads and meetings around the notch. Free and open source, for macOS 14 or later.", "Comme la Dynamic Island de l'iPhone, sur ton Mac : musique, appels, minuteurs et rendez-vous autour de l'encoche. Gratuit et open source, dès macOS 14."],
   skip: ["Skip to the content", "Aller au contenu"],
   menu: ["Main menu", "Menu principal"],
@@ -26,7 +26,7 @@ export const strings = {
   join: ["Join", "Rejoindre"], allow: ["Allow", "Autoriser"], deny: ["Deny", "Refuser"],
 
   heroTitle: ["Give your notch a job.", "Donne un rôle à ton encoche."],
-  heroText: ["Nesos shows what is happening on your Mac around its notch: the song, the call, the timer, the download. Free and open source.", "Nesos affiche autour de l'encoche ce qui se passe sur ton Mac : la musique, l'appel, le minuteur, le téléchargement. Gratuit et open source."],
+  heroText: ["Nesos is a free, open source app that brings a Dynamic Island to your Mac. The song, the call, the timer, the download: they show around the notch.", "Nesos est une app gratuite et open source qui apporte une Dynamic Island à ton Mac. La musique, l'appel, le minuteur, le téléchargement : tout s'affiche autour de l'encoche."],
   musicTitle: ["Follow the song, line by line.", "Suis la chanson, phrase par phrase."],
   musicText: ["The day starts with a song. The player opens from the notch, with lyrics in time with the track. In Apple Music, you can also save a favourite or fill a playlist.", "La journée commence par une chanson. Le lecteur s'ouvre depuis l'encoche, avec les paroles en rythme. Dans Apple Music, tu peux aussi ajouter un favori ou remplir une playlist."],
   musicTry: ["The notch above works. Press pause.", "L'encoche en haut fonctionne. Mets sur pause."],
@@ -90,7 +90,7 @@ export const strings = {
   i2: ["Allow the first launch", "Autorise le premier lancement"], i2text: ["Apple has not notarized Nesos yet, so macOS blocks it once. Open System Settings, then Privacy & Security, and click Open Anyway.", "Nesos n'est pas encore notarisé par Apple, donc macOS le bloque une fois. Ouvre Réglages Système, puis Confidentialité et sécurité, et clique sur Ouvrir quand même."],
   i3: ["Choose what it shows", "Choisis ce qu'il affiche"], i3text: ["A short welcome window helps you pick the look, the companion and the features.", "Une courte fenêtre de bienvenue t'aide à choisir l'apparence, le compagnon et les fonctions."],
 
-  downloadPageTitle: ["Install Nesos on your Mac", "Installer Nesos sur ton Mac"],
+  downloadPageTitle: ["Download Nesos, the free notch app for Mac", "Télécharger Nesos, l'app gratuite pour l'encoche du Mac"],
   downloadPageText: ["Download Nesos, drag it into Applications and allow the first launch: the three steps, with pictures.", "Télécharge Nesos, glisse-le dans Applications et autorise le premier lancement : les trois étapes, en images."],
   downloadTitle: ["Three steps to your notch.", "Trois étapes jusqu'à ton encoche."],
   downloadStarted: ["Nesos {version} is downloading. Here is what to do with the file.", "Nesos {version} se télécharge. Voici quoi faire du fichier."],
@@ -123,6 +123,7 @@ export const strings = {
 
   faqTitle: ["Before you install.", "Avant d'installer."],
   endTitle: ["The space is already there. Use it.", "La place est déjà\u00a0là. Profites-en."],
+  guides: ["Guides", "Guides"], guideMore: ["Read next.", "À lire ensuite."], guideChecked: ["Checked on December 28, 2026.", "Vérifié le 28 décembre 2026."],
   links: ["Project links", "Liens du projet"], source: ["Source code", "Code source"], docs: ["Documentation", "Documentation"], report: ["Report a bug", "Signaler un bug"],
   legal: ["Nesos is free software under the GPL-3.0 license. It is not affiliated with Apple. Song, people and files on this page are made up.", "Nesos est un logiciel libre sous licence GPL-3.0. Il n'est pas affilié à Apple. La chanson, les personnes et les fichiers de cette page sont inventés."],
   navWidgets: ["Widgets", "Widgets"], hubPageTitle: ["Free widgets for your Mac's notch · Nesos", "Widgets gratuits pour l'encoche du Mac · Nesos"],

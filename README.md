@@ -15,6 +15,7 @@ The top of each page is a menu bar with a notch, and the island in it shows what
 | `/download/` | the steps to install, with pictures |
 | `/changelog/` | what each version changed |
 | `/privacy/` | what Nesos reads, sends and keeps |
+| `/notchnook-alternative/` and three others | guides that answer one question each |
 | `/widgets/` | the [community widgets](https://github.com/0xS4cha/nesos-widgets), an editor to try your own, and how to share it |
 | `/widgets/<id>/` | one widget: what it shows, the sites it contacts, the commands it needs |
 

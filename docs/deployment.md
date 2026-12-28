@@ -34,6 +34,8 @@ Every Nesos that runs reads the update feed when it opens, then once a day. The 
 
 `src/seo.ts` writes what they read, for each page and in both languages: title, description, canonical address, link to the other language, sharing image and [schema.org](https://schema.org) data. The build also writes `sitemap.xml` and `robots.txt`. A new page in `routes` gets all of it. Its title and description come from `headOf` in `src/lib/router.tsx`.
 
+To add a guide, add its name to `src/guide-names.ts` and its text to `src/guides.ts`. One of them compares Nesos with other apps: read their sites again from time to time, then change `checkedOn` and `guideChecked`.
+
 Keep the schema.org data true to the page: no ratings or reviews that aren't shown.
 
 The sharing images are 1200 × 630 pixels. Those of the widgets, in `public/share/`, are taken by `npm run share`, which the daily action also runs for new widgets. `src/share.json` remembers what each one shows. The four others, `public/share-*.png`, are made by hand.

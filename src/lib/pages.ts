@@ -5,6 +5,7 @@ const files = {
   changelog: () => import("../components/Changelog").then((file) => file.Changelog),
   privacy: () => import("../components/PrivacyPage").then((file) => file.PrivacyPage),
   widgets: () => import("../components/HubPage").then((file) => file.HubPage),
+  guide: () => import("../components/GuidePage").then((file) => file.GuidePage),
   widget: () => import("../components/WidgetPage").then((file) => file.WidgetPage),
 };
 type Page = keyof typeof files;
