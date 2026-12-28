@@ -1,5 +1,21 @@
 [
  {
+  "version": "0.21.0",
+  "date": "2026-12-28",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.21.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.21.0/Nesos-0.21.0.dmg",
+  "size": 11689076,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Nesos runs on Intel Macs**, in beta. The same download works on both kinds of Mac, and updates reach both",
+     "Intel support was built and checked on a Mac with Apple silicon, through Rosetta, not yet on a real Intel Mac. If you have one, [tell us what works and what doesn't](https://github.com/0xS4cha/nesos/issues/new/choose)."
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.20.0",
   "date": "2026-12-26",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.20.0",
