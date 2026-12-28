@@ -33,6 +33,7 @@ nesos-widgets ───┘ npm run widgets
 | `src/components/DownloadPage.tsx`, `Changelog.tsx` | how to install, and what each version changed |
 | `src/guide-names.ts`, `src/guides.ts` | the guides: their list, then their text |
 | `src/components/GuidePage.tsx` | the page of a guide |
+| `src/components/CompanionPage.tsx`, `src/lib/keepsake.ts` | the page that makes a companion, its link and its picture |
 | `src/privacy.ts` | the facts of the privacy page. Change them with the code of Nesos |
 | `src/components/ShareCard.tsx` | the sharing picture of a widget |
 | `src/seo.ts` | tags for search engines and sharing, sitemap |
@@ -48,6 +49,7 @@ nesos-widgets ───┘ npm run widgets
 | `/changelog/` | every version |
 | `/privacy/` | what Nesos reads, sends and keeps |
 | `/notchnook-alternative/`, `/mac-without-notch/`, `/macbook-notch/`, `/claude-code-notch/` | guides: one question each, for people who search without knowing Nesos |
+| `/companion/` | makes a companion from a name, to save or send. The name of a link is after `#`, so it never reaches the server |
 | `/widgets/` | gallery, widget editor, how to share |
 | `/widgets/<id>/` | one widget |
 

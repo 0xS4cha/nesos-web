@@ -17,7 +17,7 @@ function headOf(place: Place) {
   const { lang, route } = place, title = titleOf(place);
   if (route.page === "widget") return { title, description: `${translate(widgetOf(route.id)!.description, lang)} ${translate(strings.widgetPageText, lang)}` };
   if (route.page === "guide") return { title, description: translate(contents[route.id].description, lang) };
-  const texts = { home: strings.description, download: strings.downloadPageText, changelog: strings.changelogPageText, privacy: strings.privacyPageText, widgets: strings.hubText };
+  const texts = { home: strings.description, download: strings.downloadPageText, changelog: strings.changelogPageText, privacy: strings.privacyPageText, companion: strings.companionPageText, widgets: strings.hubText };
   return { title, description: translate(texts[route.page], lang).replace("{count}", String(widgets.length)) };
 }
 
@@ -42,7 +42,7 @@ function dataOf(place: Place) {
       })),
     }];
   }
-  if (route.page === "download" || route.page === "changelog" || route.page === "privacy") return [site, { ...page, about: app }];
+  if (route.page === "download" || route.page === "changelog" || route.page === "privacy" || route.page === "companion") return [site, { ...page, about: app }];
   if (route.page === "guide") {
     return [site, { ...page, about: app }, {
       "@type": "Article", headline: translate(contents[route.id].heading, lang), description, inLanguage: lang, mainEntityOfPage: { "@id": url },
@@ -65,6 +65,8 @@ const languages = (place: Place) => [["en", urlOf({ ...place, lang: "en" })], ["
 function imageOf({ lang, route }: Place) {
   const own = route.page === "widget" ? (share as Record<string, string>)[`${route.id}-${lang}`] : undefined;
   if (route.page === "widget" && own) return { name: `share/${route.id}-${lang}.png?v=${own}`, alt: translate(strings.shareWidgetAlt, lang).replace("{name}", translate(widgetOf(route.id)!.name, lang)) };
+  const card = (share as Record<string, string>)[`companion-${lang}`];
+  if (route.page === "companion" && card) return { name: `share/companion-${lang}.png?v=${card}`, alt: translate(strings.shareCompanionAlt, lang) };
   const isWidget = route.page === "widgets" || route.page === "widget";
   return { name: `share-${isWidget ? "widgets" : "home"}-${lang}.png`, alt: translate(isWidget ? strings.shareWidgetsAlt : strings.shareHomeAlt, lang) };
 }

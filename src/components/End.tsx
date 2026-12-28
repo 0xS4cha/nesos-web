@@ -44,6 +44,7 @@ export function Footer() {
         <a className={link} href={`${REPO}/issues/new/choose`}>{t("report")}</a>
       </nav>
       <nav aria-label={t("guides")} className="flex flex-wrap gap-x-6 gap-y-2">
+        <Go className={link} to={{ page: "companion" }}>{t("makerNav")}</Go>
         {guides.map(({ id, name }) => <Go key={id} className={link} to={{ page: "guide", id }}>{say(name)}</Go>)}
       </nav>
       <p className="max-w-[62ch] text-soft">{t("legal")}</p>

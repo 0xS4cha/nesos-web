@@ -43,6 +43,10 @@ function Page({ route, companion }: { route: Route; companion: ComponentProps<ty
     const Home = viewOf(route.page);
     return <Home {...companion} />;
   }
+  if (route.page === "companion") {
+    const Maker = viewOf(route.page);
+    return <Maker {...companion} />;
+  }
   if (route.page === "widget") {
     const Widget = viewOf(route.page);
     return <Widget key={route.id} id={route.id} />;

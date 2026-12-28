@@ -4,6 +4,7 @@ const files = {
   download: () => import("../components/DownloadPage").then((file) => file.DownloadPage),
   changelog: () => import("../components/Changelog").then((file) => file.Changelog),
   privacy: () => import("../components/PrivacyPage").then((file) => file.PrivacyPage),
+  companion: () => import("../components/CompanionPage").then((file) => file.CompanionPage),
   widgets: () => import("../components/HubPage").then((file) => file.HubPage),
   guide: () => import("../components/GuidePage").then((file) => file.GuidePage),
   widget: () => import("../components/WidgetPage").then((file) => file.WidgetPage),

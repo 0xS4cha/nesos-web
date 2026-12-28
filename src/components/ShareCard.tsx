@@ -1,5 +1,7 @@
 import { useLang } from "../lib/i18n";
 import type { Widget } from "../lib/widgets";
+import type { ColorName } from "../strings";
+import { Blob } from "./Blob";
 import { Mark } from "./ui";
 import { WidgetFace } from "./WidgetFace";
 
@@ -18,6 +20,25 @@ export function ShareCard({ widget }: { widget: Widget }) {
       <div className="absolute inset-x-[60px] bottom-[52px]">
         <p className={`${name.length > 18 ? "text-[84px]" : "text-[108px]"} leading-none font-medium tracking-[-0.03em]`}>{name}</p>
         <p className="mt-5 max-w-[34em] text-[30px] leading-[1.3] text-balance text-soft">{say(widget.description)}</p>
+      </div>
+    </div>
+  );
+}
+
+const FAMILY: [string, ColorName][] = [["Zoe", "pink"], ["Milo", "blue"], ["Ploc", "violet"], ["Ada", "green"], ["Hugo", "orange"]];
+
+/** The same for the page that makes a companion. */
+export function CompanionCard() {
+  const { t } = useLang();
+  return (
+    <div className="relative h-[630px] w-[1200px] overflow-hidden bg-white">
+      <p className="absolute top-5 left-5 flex items-center gap-2 text-[25px] font-bold"><Mark className="w-8" />Nesos</p>
+      <div className="absolute inset-x-[60px] top-[110px] flex justify-between">
+        {FAMILY.map(([name, color]) => <Blob key={name} friend={{ name, color }} className="w-[200px]" />)}
+      </div>
+      <div className="absolute inset-x-[60px] bottom-[52px]">
+        <p className="text-[92px] leading-none font-medium tracking-[-0.03em]">{t("makerCard")}</p>
+        <p className="mt-5 text-[30px] leading-[1.3] text-soft">{t("makerCardText")}</p>
       </div>
     </div>
   );
