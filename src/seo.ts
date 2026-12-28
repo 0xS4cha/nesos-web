@@ -38,7 +38,7 @@ function dataOf(place: Place) {
       "@type": "FAQPage", inLanguage: lang,
       mainEntity: faq.map(({ question, answer }) => ({
         "@type": "Question", name: translate(question, lang),
-        acceptedAnswer: { "@type": "Answer", text: translate(answer, lang).replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>') },
+        acceptedAnswer: { "@type": "Answer", text: translate(answer, lang).replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replaceAll("`", "") },
       })),
     }];
   }

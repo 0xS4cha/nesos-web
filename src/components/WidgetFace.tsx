@@ -3,6 +3,7 @@ import {
   Bitcoin, Book, Box, Braces, Calendar, CalendarClock, ChartColumn, ChartLine, ChartPie, Circle, CircleArrowDown, CircleCheck, CircleDashed, CircleDot, Clock, CloudSun, CodeXml, Coffee,
   CornerDownLeft, CornerDownRight, Droplet, Eye, Flag, Flame, Gamepad2, Gift, GitPullRequest, Globe, GraduationCap, Hammer, HardDrive, Heart, Inbox, Leaf, ListChecks, ListFilter, MessageSquareWarning,
   Moon, Package, RadioTower, Smartphone, Star, Sun, Tag, Target, ThermometerSnowflake, ThermometerSun, Umbrella, User, Users, Volume2, Wifi, Wind, Zap, type LucideIcon,
+  Gauge as GaugeIcon, Sparkle,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useId, useState } from "react";
@@ -14,7 +15,7 @@ const icons: Record<string, LucideIcon> = {
   "graduationcap.fill": GraduationCap, target: Target, clock: Clock, "circle.dashed": CircleDashed, "circle.dotted": CircleDashed, "line.3.horizontal.decrease": ListFilter, "hammer.fill": Hammer, calendar: Calendar, "chart.bar.fill": ChartColumn, "chart.line.uptrend.xyaxis": ChartLine,
   "person.fill": User, "person.2.fill": Users, "person.3.fill": Users, "calendar.badge.clock": CalendarClock, "bitcoinsign.circle.fill": Bitcoin, "gamecontroller.fill": Gamepad2,
   "speaker.wave.2.fill": Volume2, "internaldrive.fill": HardDrive, "chart.pie.fill": ChartPie, "shippingbox.fill": Package, "cube.fill": Box, iphone: Smartphone, "tray.full.fill": Inbox, wifi: Wifi,
-  "flag.fill": Flag, "chevron.left.forwardslash.chevron.right": CodeXml, "eye.fill": Eye, "arrow.triangle.pull": GitPullRequest, "arrow.turn.down.right": CornerDownRight,
+  "gauge.with.dots.needle.67percent": GaugeIcon, "sparkle": Sparkle, "flag.fill": Flag, "chevron.left.forwardslash.chevron.right": CodeXml, "eye.fill": Eye, "arrow.triangle.pull": GitPullRequest, "arrow.turn.down.right": CornerDownRight,
   "smallcircle.filled.circle": CircleDot, "arrow.down.circle.fill": CircleArrowDown, "tag.fill": Tag, "antenna.radiowaves.left.and.right": RadioTower,
   "exclamationmark.bubble.fill": MessageSquareWarning, checklist: ListChecks, circle: Circle, "checkmark.circle.fill": CircleCheck, "flame.fill": Flame, "cloud.sun.fill": CloudSun,
   "thermometer.high": ThermometerSun, "thermometer.low": ThermometerSnowflake, "umbrella.fill": Umbrella, wind: Wind, globe: Globe, "sun.max.fill": Sun, "moon.fill": Moon,
