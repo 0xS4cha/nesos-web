@@ -53,7 +53,11 @@ nesos-widgets ───┘ npm run widgets
 | `/widgets/` | gallery, widget editor, how to share |
 | `/widgets/<id>/` | one widget |
 
-French pages have the same addresses under `/fr/`. `routes` in `src/lib/router.tsx` lists them all, and `prerender.mjs` writes one file for each, in both languages. Links inside the site use the `Go` component.
+Addresses are the same in both languages. The first script of `index.html` picks the language: the visitor's last choice, kept in `localStorage`, or the one of the browser.
+
+Each page also has a French copy under `/fr/`, for search engines, shared links and browsers without JavaScript. Opening one shows French, keeps that choice, and turns the address into the common one.
+
+`routes` in `src/lib/router.tsx` lists them all, and `prerender.mjs` writes one file for each, in both languages. Links inside the site use the `Go` component.
 
 A visitor only gets the script of the page they open. `vite.config.ts` also cuts the long lists: `widgets.json?names` holds the names, `widgets.json?band` the widgets of the home page and `releases.json?latest` the version to download. Import the whole lists only from the pages that show them. `prerender.mjs` announces the files of each page in its HTML, and `public/_headers` lets browsers keep them.
 

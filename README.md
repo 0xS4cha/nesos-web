@@ -37,7 +37,7 @@ You need Node.js 22.12 or later.
 
 ```sh
 npm install
-npm run dev      # http://localhost:5173, French at /fr/
+npm run dev      # http://localhost:5173
 npm run build    # checks the types, then writes dist/
 ```
 

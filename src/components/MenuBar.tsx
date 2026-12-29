@@ -1,5 +1,5 @@
 import { useLang } from "../lib/i18n";
-import { Go, hrefOf, useSite } from "../lib/router";
+import { copyOf, Go, remember, useSite } from "../lib/router";
 import { GetNesos, Mark, REPO } from "./ui";
 
 const link = "py-1.5 underline-offset-4 hover:underline";
@@ -10,12 +10,13 @@ export function MenuBar() {
   const { route } = useSite();
   const home = { page: "home" } as const;
   const other = lang === "en" ? "fr" : "en";
+  // The address of this link only serves without the script, and for a new tab.
   const language = (className: string, short: boolean) => (
     <a
-      href={hrefOf({ lang: other, route })} hrefLang={other} lang={other} className={`${link} ${className}`}
+      href={copyOf({ lang: other, route })} hrefLang={other} lang={other} className={`${link} ${className}`}
       aria-label={short ? (other === "fr" ? "FR, français" : "EN, English") : undefined}
       onClick={(event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return remember(other);
         event.preventDefault();
         setLang(other);
       }}

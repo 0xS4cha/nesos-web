@@ -8,14 +8,14 @@ import { button, DownloadLink, Title } from "./ui";
 
 /** Makes a companion from a name, to keep or to send. */
 export function CompanionPage({ friend, name, onName, onColor }: CompanionProps) {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const maker = useRef<HTMLElement>(null), figure = useRef<HTMLDivElement>(null), live = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState<"" | "yes" | "no">("");
   const [canShare, setCanShare] = useState(false);
   useScene(maker, "companion");
   useScene(live, "player");
   const { gazeX, gazeY } = useGaze(figure);
-  const link = linkOf(friend, lang);
+  const link = linkOf(friend);
 
   // A link someone sent: its companion comes in.
   useEffect(() => {

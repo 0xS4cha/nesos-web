@@ -1,6 +1,6 @@
 import { REPO } from "./components/ui";
 import { latest } from "./lib/download";
-import { hrefOf, routes, titleOf, type Place } from "./lib/router";
+import { copyOf, routes, titleOf, type Place } from "./lib/router";
 import { translate, type Lang } from "./lib/translate";
 import { codeOf, widgetOf, widgets } from "./lib/catalogue";
 import { checkedOn, contents } from "./guides";
@@ -10,7 +10,7 @@ import { faq, strings } from "./strings";
 /** Where the site is online. Search engines need full addresses. */
 const origin = (process.env.SITE_URL ?? "https://nesos.sacha-dev.me").replace(/\/+$/, "");
 const file = (name: string) => `${origin}${import.meta.env.BASE_URL}${name}`;
-const urlOf = (place: Place) => origin + hrefOf(place);
+const urlOf = (place: Place) => origin + copyOf(place);
 const text = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 
 function headOf(place: Place) {

@@ -2,11 +2,10 @@ import type { Friend } from "../components/Blob";
 import { colors, type ColorName } from "../strings";
 import { outline, shapeOf } from "./companion";
 import { hrefOf } from "./router";
-import type { Lang } from "./translate";
 
 /** The name is after "#", which browsers never send to the server. */
-export const linkOf = ({ name, color }: Friend, lang: Lang) =>
-  `${typeof location === "undefined" ? "" : location.origin}${hrefOf({ lang, route: { page: "companion" } })}#${new URLSearchParams({ name, color })}`;
+export const linkOf = ({ name, color }: Friend) =>
+  `${typeof location === "undefined" ? "" : location.origin}${hrefOf({ page: "companion" })}#${new URLSearchParams({ name, color })}`;
 
 export function readLink(hash: string): Friend | null {
   const sent = new URLSearchParams(hash.slice(1));

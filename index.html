@@ -11,6 +11,19 @@
 <link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!--head-->
+<!-- The language: a link to the French copy, then the visitor's choice, then the browser. The page waits, hidden, when it is written in the other one. -->
+<script>
+(function () {
+  var page = document.documentElement, written = page.lang, lang, stored;
+  try { stored = localStorage.getItem("lang"); } catch (error) {}
+  if (/\/fr(\/|$)/.test(location.pathname)) { lang = "fr"; try { localStorage.setItem("lang", lang); } catch (error) {} }
+  else if (stored === "fr" || stored === "en") lang = stored;
+  else lang = ((navigator.languages || [navigator.language]).find(function (name) { return /^(fr|en)\b/i.test(name); }) || "en").slice(0, 2).toLowerCase();
+  if (lang !== written) { page.lang = lang; page.dataset.wait = ""; }
+})();
+</script>
+<!-- Shown after four seconds even if the script never comes. -->
+<style>[data-wait] #root { visibility: hidden; animation: arrive 0s 4s forwards; } @keyframes arrive { to { visibility: visible; } }</style>
 <!-- The first page of a visit opens from the black of the island: see "opening" in Passage.tsx. The page shows anyway if the script never comes. -->
 <script>
 try {

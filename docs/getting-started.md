@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-The site opens at http://localhost:5173, and in French at http://localhost:5173/fr/.
+The site opens at http://localhost:5173, in the language of your browser. The menu bar changes it.
 
 ## Commands
 
