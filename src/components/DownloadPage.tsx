@@ -4,7 +4,7 @@ import { hasStarted, latest } from "../lib/download";
 import { useLang } from "../lib/i18n";
 import { useScene } from "../lib/island";
 import { Go } from "../lib/router";
-import { button, Mark } from "./ui";
+import { button } from "./ui";
 
 export function DownloadPage() {
   const { t, lang } = useLang();
@@ -24,7 +24,7 @@ export function DownloadPage() {
         <Step number={1} title={t("d1")} text={t("d1text")}>
           <img src={window} alt={t("d1alt")} width={1320} height={880} className="w-full rounded-2xl shadow-[0_0_0_1px_rgb(0_0_0/0.1)]" />
         </Step>
-        <Step number={2} title={t("d2")} text={t("d2text")}><Blocked /></Step>
+        <Step number={2} title={t("d2")} text={t("d2text")} />
         <Step number={3} title={t("d3")} text={t("d3text")} />
       </ol>
       <p className="mt-[clamp(4rem,8vw,8rem)] max-w-[60ch]">
@@ -47,32 +47,5 @@ function Step({ number, title, text, children }: { number: number; title: string
       </div>
       {children}
     </li>
-  );
-}
-
-/** What macOS shows, in its own words. The button to press is the one that stands out. */
-function Blocked() {
-  const { t } = useLang();
-  const label = "mb-3 text-base font-semibold", press = "rounded-lg bg-[#0a6cff] text-white", other = "rounded-lg bg-black/8";
-  return (
-    <div className="grid gap-8 rounded-2xl bg-pale p-[clamp(1.25rem,3vw,3rem)] font-[system-ui]">
-      <figure>
-        <figcaption className={label}>{t("d2first")}</figcaption>
-        <div className="mx-auto grid max-w-72 justify-items-center gap-3 rounded-3xl bg-white p-5 text-center shadow-[0_12px_40px_rgb(0_0_0/0.16)]">
-          <span className="grid size-14 place-items-center rounded-[14px] bg-[#f6f4ef] shadow-[0_0_0_1px_rgb(0_0_0/0.08)]"><Mark className="w-9 text-[#14121f]" /></span>
-          <p className="text-[0.95rem] leading-snug font-bold">{t("d2alert")}</p>
-          <p className="text-[0.8rem] leading-snug">{t("d2alertText")}</p>
-          <p className={`${press} mt-1 w-full py-1.5 text-[0.85rem] font-medium`}>{t("d2done")}</p>
-          <p className={`${other} w-full py-1.5 text-[0.85rem]`}>{t("d2trash")}</p>
-        </div>
-      </figure>
-      <figure>
-        <figcaption className={label}>{t("d2then")}</figcaption>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl bg-white p-4 text-[0.95rem] shadow-[0_0_0_1px_rgb(0_0_0/0.08)]">
-          <p>{t("d2blocked")}</p>
-          <p className={`${press} px-3.5 py-1 text-[0.85rem] font-medium`}>{t("d2open")}</p>
-        </div>
-      </figure>
-    </div>
   );
 }

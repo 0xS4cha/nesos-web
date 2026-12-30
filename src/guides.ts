@@ -36,7 +36,7 @@ export const contents: Record<GuideId, Guide> = {
         title: ["Choose Nesos if you want everything for free", "Choisis Nesos si tu veux tout, gratuitement"],
         text: [
           ["There is no paid version and no account. You get music with synced lyrics, calls with a mute button, messages, timers, downloads, a file shelf, clipboard history, a card on the lock screen, and widgets made by the community.", "Il n'y a ni version payante ni compte. Tu as la musique avec les paroles synchronisées, les appels avec un bouton pour couper le micro, les messages, les minuteurs, les téléchargements, une étagère à fichiers, l'historique du presse-papiers, une carte sur l'écran verrouillé et des widgets créés par la communauté."],
-          ["Two things to know first. Nesos is young: its first public version dates from December 2026. And Apple has not notarized it yet, so macOS blocks the first launch until you allow it in System Settings.", "Deux choses à savoir avant. Nesos est jeune : sa première version publique date de décembre 2026. Et Apple ne l'a pas encore notarisé, donc macOS bloque le premier lancement jusqu'à ce que tu l'autorises dans Réglages Système."],
+          ["One thing to know first: Nesos is young. Its first public version dates from December 2026.", "Une chose à savoir avant : Nesos est jeune. Sa première version publique date de décembre 2026."],
         ],
       },
       {

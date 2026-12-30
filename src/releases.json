@@ -1,5 +1,21 @@
 [
  {
+  "version": "0.22.0",
+  "date": "2026-12-30",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.22.0",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.22.0/Nesos-0.22.0.dmg",
+  "size": 11737037,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Nesos is notarized by Apple**: macOS no longer blocks the first launch",
+     "- **macOS asks for permissions once more** after this update, such as Accessibility, because the app has a new signature. It may also ask for your Mac's password, to read the keys saved by your widgets"
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.21.0",
   "date": "2026-12-28",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.21.0",
