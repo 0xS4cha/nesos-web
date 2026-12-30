@@ -350,7 +350,7 @@
    "La prochaine étape d’Amorce, l’app de tâches : commence, mets en pause, coche ou note. Demande Amorce 1.6."
   ],
   "options": [],
-  "lines": 58,
+  "lines": 65,
   "examples": [
    {
     "title": "Amorce",
@@ -2646,7 +2646,7 @@
     "refresh": 5
    },
    {
-    "title": "Busiest programs",
+    "title": "Programmes les plus actifs",
     "icon": "flame.fill",
     "color": "red",
     "rows": [
