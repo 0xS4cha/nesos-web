@@ -28,7 +28,7 @@
     "title": "New",
     "lines": [
      "- **Nesos is notarized by Apple**: macOS no longer blocks the first launch",
-     "- **macOS asks for permissions once more** after this update, such as Accessibility, because the app has a new signature. It may also ask for your Mac's password, to read the keys saved by your widgets"
+     "- **Some permissions have to be given again** after this update, because the app has a new signature. Nesos does not ask for Accessibility by itself: if the macOS volume and brightness indicators came back, open **Settings › Permissions** in Nesos and click **Allow** next to Accessibility, or update to 0.22.1. macOS may also ask for your Mac's password, to read the keys saved by your widgets"
     ]
    }
   ]
