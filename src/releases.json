@@ -1,5 +1,23 @@
 [
  {
+  "version": "0.22.1",
+  "date": "2027-01-02",
+  "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.22.1",
+  "dmg": "https://github.com/0xS4cha/nesos/releases/download/v0.22.1/Nesos-0.22.1.dmg",
+  "size": 11753900,
+  "sections": [
+   {
+    "title": "New",
+    "lines": [
+     "- **Nesos asks for Accessibility when it is missing**: if the macOS volume and brightness indicators came back with 0.22.0, click **Allow** on the card in the island, then turn Nesos on in the macOS window that opens (#23)",
+     "- **Automatic brightness no longer opens the island**, and a level that comes back quickly is no longer clipped (#25)",
+     "- **No more black circle beside the island** when a bubble goes back into it (#24)",
+     "Thanks to @Maxenceee for the three reports."
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.22.0",
   "date": "2026-12-30",
   "page": "https://github.com/0xS4cha/nesos/releases/tag/v0.22.0",
